@@ -327,6 +327,15 @@
     height:24px;
   }
 
+  .tile .glyph{
+    font-family:var(--font-latin);
+    font-size:20px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:-.01em;
+    transform:translateY(1px);
+  }
+
   .card--kakao .tile{
     background:#FEE500;
     border-color:rgba(22,48,42,.14);
@@ -346,9 +355,13 @@
   }
 
   .card--daangn .tile{
-    background:#FFFFFF;
-    border-color:#F1DCC7;
-    color:#FF6F0F;
+    background:#FFF3EB;
+    border-color:#F5D4BE;
+    color:#C65102;
+  }
+
+  .card--daangn .tile .glyph{
+    font-weight:700;
   }
 
   .badge-strong{
@@ -739,15 +752,7 @@
     </a>
 
     <a class="card card--daangn" href="https://daangn.com/kr/share/community/ref/invite-group/9MXiS9rPlM" target="_blank" rel="noopener noreferrer">
-      <span class="tile" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <g transform="translate(12 12) scale(1.1) translate(-12 -12)">
-            <path fill="#2DB400" d="M16.90 7.00Q20.19 4.95 18.40 1.00Q14.96 3.65 16.90 7.00Z" />
-            <path fill="#4CC94F" d="M17.70 8.00Q21.74 7.97 23.20 3.60Q18.61 4.07 17.70 8.00Z" />
-            <path fill="#FF6F0F" d="M20.77 10.22A4.50 4.50 0 0 0 13.87 4.43L9.87 15.59A1.15 1.15 0 0 1 10.48 16.10Z" />
-          </g>
-        </svg>
-      </span>
+      <span class="tile" aria-hidden="true"><span class="glyph">D</span></span>
       <span class="card-body">
         <span class="card-title">[원조] 대치 학원 교육정보 공유 모임</span>
         <span class="card-sub">당근 모임 초대 링크 · daangn.com</span>
