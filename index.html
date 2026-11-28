@@ -456,8 +456,9 @@
 
   @media (max-width:380px){
     .copy-btn span{display:none;}
-    .pick{gap:9px;padding:12px;}
-    .pick-thumb{width:44px;height:44px;border-radius:9px;}
+    .pick{gap:11px;padding:12px 13px;}
+    .pick-lead{gap:5px;}
+    .pick-thumb{width:46px;height:46px;border-radius:10px;}
     .copy-btn{padding:9px 11px;}
     .card-sub{white-space:normal;}
   }
@@ -465,11 +466,30 @@
   /* ── Picks (#대치맘 추천템) ──────────────────────── */
   .picks-head{
     display:flex;
-    align-items:center;
+    align-items:flex-end;
     justify-content:space-between;
     gap:10px;
     margin:0 0 12px;
     padding:0 2px;
+  }
+  .picks-heading{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+    min-width:0;
+  }
+  .picks-month{
+    display:inline-flex;
+    align-items:center;
+    padding:3px 10px;
+    border-radius:999px;
+    background:var(--brass-soft);
+    border:1px solid rgba(168,132,73,.38);
+    color:#8a6830;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:-.01em;
   }
   .picks-title{
     margin:0;
@@ -498,9 +518,9 @@
   }
   .pick{
     display:flex;
-    align-items:flex-start;
-    gap:12px;
-    padding:13px 14px;
+    align-items:center;
+    gap:14px;
+    padding:14px 15px;
     border-radius:16px;
     background:rgba(255,255,255,.78);
     border:1px solid var(--line);
@@ -514,11 +534,18 @@
     border-color:var(--line-strong);
     box-shadow:0 10px 24px -18px rgba(22,48,42,.45);
   }
+  .pick-lead{
+    flex:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
   .pick-thumb{
     flex:none;
-    width:48px;
-    height:48px;
-    border-radius:10px;
+    width:52px;
+    height:52px;
+    border-radius:11px;
     object-fit:cover;
     background:var(--cream-deep);
     border:1px solid var(--line);
@@ -528,7 +555,6 @@
     flex:none;
     width:26px;
     height:26px;
-    margin-top:1px;
     border-radius:9px;
     background:var(--ink);
     color:var(--cream);
@@ -542,13 +568,13 @@
     min-width:0;
     display:flex;
     flex-direction:column;
-    gap:4px;
+    gap:5px;
   }
   .pick-top{
     display:flex;
     flex-direction:column;
     align-items:flex-start;
-    gap:4px;
+    gap:5px;
   }
   .pick-name{
     font-size:14px;
@@ -573,7 +599,7 @@
     color:var(--muted);
   }
   .pick .arrow{
-    margin-top:4px;
+    margin-top:0;
   }
   .disclosure{
     margin:12px 2px 0;
@@ -745,7 +771,10 @@
 
   <section aria-label="대치맘 실제 구매 추천템 20선과 네이버 쇼핑 커넥트 추천템 10선">
     <div class="picks-head">
-      <h2 class="picks-title">직접 사서 잘 쓰는 추천템 30</h2>
+      <div class="picks-heading">
+        <span class="picks-month">12월 추천템</span>
+        <h2 class="picks-title">직접 사서 잘 쓰는 추천템 30</h2>
+      </div>
       <span class="picks-tag">#대치맘</span>
     </div>
 
@@ -756,8 +785,10 @@
       <div class="cat-head"><span>🍯 먹거리 추천템</span></div>
 
       <a class="pick" href="https://link.coupang.com/a/i2c6rbLmcm" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">01</span>
-        <img class="pick-thumb" src="assets/thumbs/01.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">01</span>
+          <img class="pick-thumb" src="assets/thumbs/01.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">먹거리</span>도라지미 국산 콩고물 도라지정과 실속형 300g</span>
@@ -769,8 +800,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2amdabibk" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">02</span>
-        <img class="pick-thumb" src="assets/thumbs/02.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">02</span>
+          <img class="pick-thumb" src="assets/thumbs/02.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">먹거리</span>국내산 고려 홍삼 절편 4년근 꿀절임 200g</span>
@@ -782,8 +815,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2cPZdCCU8" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">03</span>
-        <img class="pick-thumb" src="assets/thumbs/03.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">03</span>
+          <img class="pick-thumb" src="assets/thumbs/03.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">먹거리</span>부샤드 밀크초콜릿 카라멜 씨솔트 500g</span>
@@ -795,8 +830,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2c2pOpTcO" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">04</span>
-        <img class="pick-thumb" src="assets/thumbs/04.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">04</span>
+          <img class="pick-thumb" src="assets/thumbs/04.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">먹거리</span>덴마크 대니쉬 오리지널 멸균우유 200ml 48개</span>
@@ -808,8 +845,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2dbdvoEQC" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">05</span>
-        <img class="pick-thumb" src="assets/thumbs/05.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">05</span>
+          <img class="pick-thumb" src="assets/thumbs/05.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">먹거리</span>알리안자 아보카도 오일 1L (2개)</span>
@@ -823,8 +862,10 @@
       <div class="cat-sub"><span class="badge-naver">N</span>네이버 스마트스토어 추천템<span class="line" aria-hidden="true"></span></div>
 
       <a class="pick pick--naver" href="https://naver.me/FIc7tNR5" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/06.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/06.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>바오담 국산 콩고물 도라지정과 수제 선물세트</span>
@@ -838,8 +879,10 @@
       <div class="cat-head"><span>🎓 아이 교육 추천템</span></div>
 
       <a class="pick" href="https://link.coupang.com/a/i2cSFPg6s8" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">06</span>
-        <img class="pick-thumb" src="assets/thumbs/07.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">06</span>
+          <img class="pick-thumb" src="assets/thumbs/07.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">아이 교육</span>러닝리소스 넘버보드 120 수배열판 LER1332</span>
@@ -851,8 +894,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i19XE43sqq" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">07</span>
-        <img class="pick-thumb" src="assets/thumbs/08.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">07</span>
+          <img class="pick-thumb" src="assets/thumbs/08.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">아이 교육</span>카슨 60~120배율 LED 포켓현미경 MM-300</span>
@@ -864,8 +909,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2aj9dynKe" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">08</span>
-        <img class="pick-thumb" src="assets/thumbs/09.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">08</span>
+          <img class="pick-thumb" src="assets/thumbs/09.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">아이 교육</span>우리나라지도 + 세계지도 + 세계의 국기 대퍼즐 3종</span>
@@ -877,8 +924,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2cwdhUw8a" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">09</span>
-        <img class="pick-thumb" src="assets/thumbs/10.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">09</span>
+          <img class="pick-thumb" src="assets/thumbs/10.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">아이 교육</span>1+1 GF 포켓 미니 수첩 A7 줄노트 (2권)</span>
@@ -890,8 +939,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2aaeJtM28" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">10</span>
-        <img class="pick-thumb" src="assets/thumbs/11.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">10</span>
+          <img class="pick-thumb" src="assets/thumbs/11.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">아이 교육</span>마인드플레이 방수코팅 네임택 스티커 100매</span>
@@ -903,8 +954,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i165aAreNM" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">11</span>
-        <img class="pick-thumb" src="assets/thumbs/12.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">11</span>
+          <img class="pick-thumb" src="assets/thumbs/12.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">아이 교육</span>레고 테크닉 42218 John Deere 수확기</span>
@@ -918,8 +971,10 @@
       <div class="cat-sub"><span class="badge-naver">N</span>네이버 스마트스토어 추천템<span class="line" aria-hidden="true"></span></div>
 
       <a class="pick pick--naver" href="https://naver.me/FEgAhUDJ" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/13.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/13.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>몬스터라이트 번개표 듀얼헤드 LED 스탠드 800mm</span>
@@ -931,8 +986,10 @@
       </a>
 
       <a class="pick pick--naver" href="https://naver.me/xm0DjBi8" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/14.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/14.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>하이쉬 V7 무소음 뽀모도로 타이머</span>
@@ -944,8 +1001,10 @@
       </a>
 
       <a class="pick pick--naver" href="https://naver.me/5GcnPGwY" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/15.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/15.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>티버디 LCD 컬러 전자노트 10.5인치</span>
@@ -961,8 +1020,10 @@
       <div class="cat-sub"><span class="badge-naver">N</span>네이버 스마트스토어 추천템<span class="line" aria-hidden="true"></span></div>
 
       <a class="pick pick--naver" href="https://naver.me/5wrJ8Nta" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/16.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/16.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>닥터팡 키즈 아기 유산균 3개월분</span>
@@ -974,8 +1035,10 @@
       </a>
 
       <a class="pick pick--naver" href="https://naver.me/FqIAbZh8" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/17.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/17.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>순수식품 큰키즈골드 어린이홍삼 30포+30포</span>
@@ -987,8 +1050,10 @@
       </a>
 
       <a class="pick pick--naver" href="https://naver.me/GUTI5m9I" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/18.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/18.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>락피도 프로바이오틱스 키즈 면역플러스 30포×3</span>
@@ -1002,8 +1067,10 @@
       <div class="cat-head"><span>🏡 생활·살림 추천템</span></div>
 
       <a class="pick" href="https://link.coupang.com/a/i1606zb7Gm" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">12</span>
-        <img class="pick-thumb" src="assets/thumbs/19.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">12</span>
+          <img class="pick-thumb" src="assets/thumbs/19.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">생활·살림</span>LG전자 2026 그램북 AI 15 (15UD50U-GX5JK)</span>
@@ -1015,8 +1082,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2dT63TJdY" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">13</span>
-        <img class="pick-thumb" src="assets/thumbs/20.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">13</span>
+          <img class="pick-thumb" src="assets/thumbs/20.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">생활·살림</span>앤커 맥고 파워뱅크 10000mAh 30W (A1664)</span>
@@ -1028,8 +1097,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2chpOezMO" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">14</span>
-        <img class="pick-thumb" src="assets/thumbs/21.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">14</span>
+          <img class="pick-thumb" src="assets/thumbs/21.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">생활·살림</span>아넥스 어린이 스키장갑 (아동 블랙 M)</span>
@@ -1041,8 +1112,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2eSglegTY" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">15</span>
-        <img class="pick-thumb" src="assets/thumbs/22.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">15</span>
+          <img class="pick-thumb" src="assets/thumbs/22.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">생활·살림</span>모어스샵 여성 울 니트 터치 장갑 (핑거홀)</span>
@@ -1054,8 +1127,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2cWLRcW60" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">16</span>
-        <img class="pick-thumb" src="assets/thumbs/23.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">16</span>
+          <img class="pick-thumb" src="assets/thumbs/23.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">생활·살림</span>산리오 아동용 마이멜로디 포근 리본 니트 퍼 머플러</span>
@@ -1067,8 +1142,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2dPQJd4kC" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">17</span>
-        <img class="pick-thumb" src="assets/thumbs/24.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">17</span>
+          <img class="pick-thumb" src="assets/thumbs/24.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">생활·살림</span>락앤락 스쿨핏 코튼캔디 원터치 텀블러 (370ml)</span>
@@ -1080,8 +1157,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2cMUXFoyG" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">18</span>
-        <img class="pick-thumb" src="assets/thumbs/25.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">18</span>
+          <img class="pick-thumb" src="assets/thumbs/25.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">생활·살림</span>웁티 텀블러 발포 세정제 30개입 (2개)</span>
@@ -1093,8 +1172,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2cZttlgc0" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">19</span>
-        <img class="pick-thumb" src="assets/thumbs/26.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">19</span>
+          <img class="pick-thumb" src="assets/thumbs/26.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">생활·살림</span>넬리 200회 쓰는 소다 분말세제 3.29kg</span>
@@ -1106,8 +1187,10 @@
       </a>
 
       <a class="pick" href="https://link.coupang.com/a/i2c358HOiy" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num">20</span>
-        <img class="pick-thumb" src="assets/thumbs/27.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num">20</span>
+          <img class="pick-thumb" src="assets/thumbs/27.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill">생활·살림</span>암앤해머 덴탈케어 화이트 스파클 치약 121g (5개)</span>
@@ -1121,8 +1204,10 @@
       <div class="cat-sub"><span class="badge-naver">N</span>네이버 스마트스토어 추천템<span class="line" aria-hidden="true"></span></div>
 
       <a class="pick pick--naver" href="https://naver.me/GP2bAlcG" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/28.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/28.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>포그누 세라믹 코팅 텀블러 600ml</span>
@@ -1134,8 +1219,10 @@
       </a>
 
       <a class="pick pick--naver" href="https://naver.me/5IfGbfMq" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/29.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/29.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>듀플렉스 무드등 초음파 가습기 3.5L (DP-G50UH)</span>
@@ -1147,8 +1234,10 @@
       </a>
 
       <a class="pick pick--naver" href="https://naver.me/FtoEQo9G" target="_blank" rel="noopener noreferrer">
-        <span class="pick-num pick-num--naver">N</span>
-        <img class="pick-thumb" src="assets/thumbs/30.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+        <span class="pick-lead">
+          <span class="pick-num pick-num--naver">N</span>
+          <img class="pick-thumb" src="assets/thumbs/30.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        </span>
         <span class="pick-body">
           <span class="pick-top">
             <span class="pick-name"><span class="cat-pill cat-pill--naver">네이버</span>닥터데이즈 세탁세제 2.5L×4 라벤더</span>
