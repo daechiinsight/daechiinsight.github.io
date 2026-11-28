@@ -459,6 +459,119 @@
     .copy-btn{padding:9px 11px;}
     .card-sub{white-space:normal;}
   }
+
+  /* ── Picks (#대치맘 추천템) ──────────────────────── */
+  .picks-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin:0 0 12px;
+    padding:0 2px;
+  }
+  .picks-title{
+    margin:0;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .picks-tag{
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(22,48,42,.08);
+    border:1px solid rgba(22,48,42,.14);
+    color:var(--ink);
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .picks{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .pick{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:13px 14px;
+    border-radius:16px;
+    background:rgba(255,255,255,.78);
+    border:1px solid var(--line);
+    text-decoration:none;
+    color:inherit;
+    transition:transform .22s cubic-bezier(.22,.7,.28,1), box-shadow .22s ease, border-color .22s ease;
+  }
+  .pick:hover,
+  .pick:focus-visible{
+    transform:translateY(-1px);
+    border-color:var(--line-strong);
+    box-shadow:0 10px 24px -18px rgba(22,48,42,.45);
+  }
+  .pick-num{
+    flex:none;
+    width:26px;
+    height:26px;
+    margin-top:1px;
+    border-radius:9px;
+    background:var(--ink);
+    color:var(--cream);
+    font-size:11.5px;
+    font-weight:700;
+    display:grid;
+    place-items:center;
+  }
+  .pick-body{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .pick-top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .pick-name{
+    font-size:14px;
+    font-weight:700;
+    line-height:1.4;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .pick-price{
+    flex:none;
+    font-size:11.5px;
+    font-weight:600;
+    color:#8a6830;
+    background:rgba(168,132,73,.12);
+    padding:2px 7px;
+    border-radius:6px;
+  }
+  .pick-desc{
+    font-size:12.5px;
+    line-height:1.5;
+    letter-spacing:-.012em;
+    color:var(--muted);
+  }
+  .pick .arrow{
+    margin-top:4px;
+  }
+  .disclosure{
+    margin:12px 2px 0;
+    font-size:11px;
+    line-height:1.6;
+    color:var(--muted);
+    opacity:.85;
+    text-align:center;
+  }
 </style>
 </head>
 <body>
@@ -553,6 +666,141 @@
     </a>
 
   </nav>
+
+  <div class="rule" aria-hidden="true"><span>#대치맘 추천템</span></div>
+
+  <section aria-label="대치맘 실제 구매 추천템 10선">
+    <div class="picks-head">
+      <h2 class="picks-title">직접 사서 잘 쓰는 추천템 10</h2>
+      <span class="picks-tag">#대치맘</span>
+    </div>
+
+    <div class="picks">
+
+      <a class="pick" href="https://link.coupang.com/a/i1606zb7Gm" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">01</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">LG전자 2026 그램북 AI 15 (15UD50U-GX5JK)</span>
+            <span class="pick-price">100만 원대</span>
+          </span>
+          <span class="pick-desc">강의·문서·블로그 작업까지 가볍게 들고 다니는 메인 노트북</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+      <a class="pick" href="https://link.coupang.com/a/i19XE43sqq" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">02</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">카슨 60~120배율 LED 포켓현미경 MM-300</span>
+            <span class="pick-price">2만 원대</span>
+          </span>
+          <span class="pick-desc">초등 과학 관찰 단원·자유탐구 숙제용으로 가방에 쏙 들어가는 현미경</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+      <a class="pick" href="https://link.coupang.com/a/i2aj9dynKe" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">03</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">우리나라지도 + 세계지도 + 세계의 국기 대퍼즐 3종</span>
+            <span class="pick-price">1만 원대</span>
+          </span>
+          <span class="pick-desc">저학년 한국지리·세계국기 상식이 놀이로 붙는 주말 집콕 필수템</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+      <a class="pick" href="https://link.coupang.com/a/i165aAreNM" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">04</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">레고 테크닉 42218 John Deere 수확기</span>
+            <span class="pick-price">2만 원대</span>
+          </span>
+          <span class="pick-desc">주로 아이·친구 생일선물로 자주 사는 실패 없는 인기 레고</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+      <a class="pick" href="https://link.coupang.com/a/i197UqNhRY" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">05</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">코닥 일회용 플래쉬 카메라 펀세이버 39</span>
+            <span class="pick-price">3만 원대</span>
+          </span>
+          <span class="pick-desc">아이 생일파티·현장학습에서 아날로그 감성 남기기 좋은 필름 카메라</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+      <a class="pick" href="https://link.coupang.com/a/i2aaeJtM28" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">06</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">마인드플레이 방수코팅 네임택 스티커 100매</span>
+            <span class="pick-price">1만 원대</span>
+          </span>
+          <span class="pick-desc">학원 가방·실내화·체육복에 붙이는 새 학기 준비물 기본템</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+      <a class="pick" href="https://link.coupang.com/a/i2asEgx7BI" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">07</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">코멧 홈 퓨어 마이크로 필터 샤워기</span>
+            <span class="pick-price">1만 원대</span>
+          </span>
+          <span class="pick-desc">수돗물 녹물·염소 걱정 줄여 주는 아이 피부·모발용 필터 샤워기</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+      <a class="pick" href="https://link.coupang.com/a/i193N3mKLk" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">08</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">곰곰 예가체프 드립백 커피 (36개입)</span>
+            <span class="pick-price">2만 원대</span>
+          </span>
+          <span class="pick-desc">등원·라이딩 끝나고 3분이면 한 잔, 손님 대접용으로도 든든한 36개입</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+      <a class="pick" href="https://link.coupang.com/a/i1679c00w8" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">09</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">행복한홍삼 홍도라지정과 선물세트 400g</span>
+            <span class="pick-price">3만 원대</span>
+          </span>
+          <span class="pick-desc">명절·부모님·감사 인사 선물로 깔끔하게 전하기 좋은 정과 세트</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+      <a class="pick" href="https://link.coupang.com/a/i2amdabibk" target="_blank" rel="noopener noreferrer">
+        <span class="pick-num">10</span>
+        <span class="pick-body">
+          <span class="pick-top">
+            <span class="pick-name">국내산 고려 홍삼 절편 4년근 꿀절임 200g</span>
+            <span class="pick-price">2만 원대</span>
+          </span>
+          <span class="pick-desc">부담 없는 2만 원대로 부모님·학부모 모임 답례로 무난한 선물세트</span>
+        </span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+      </a>
+
+    </div>
+
+    <p class="disclosure">이 페이지의 추천 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
 
   <footer>
     <span class="seal" aria-hidden="true"></span>
