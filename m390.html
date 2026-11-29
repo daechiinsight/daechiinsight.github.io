@@ -9,13 +9,16 @@
 </style>
 </head>
 <body>
-<iframe class="frame" id="frame" src="/index.html" title="390px preview"></iframe>
+<iframe class="frame" id="frame" src="/index.html?v=20261129b" title="390px preview"></iframe>
 <script>
   document.getElementById('frame').addEventListener('load', function () {
     var w = this.contentWindow, d = this.contentDocument;
+    var hide = d.createElement('style');
+    hide.textContent = 'html{scrollbar-width:none;-ms-overflow-style:none;}html::-webkit-scrollbar{width:0;height:0;display:none;}';
+    d.head.appendChild(hide);
     var q = new URLSearchParams(location.search).get('y');
     var el = d.querySelector('.links');
-    var y = q !== null ? Number(q) : (el ? el.getBoundingClientRect().top + w.scrollY - 16 : 0);
+    var y = q !== null ? Number(q) : (el ? el.getBoundingClientRect().top + w.scrollY - 96 : 0);
     w.scrollTo(0, y);
   });
 </script>
