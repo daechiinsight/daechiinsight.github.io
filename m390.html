@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>mobile preview 390</title>
+<style>
+  html,body{margin:0;padding:0;background:#E9E4D8;}
+  .frame{width:390px;display:block;border:0;background:#F6F1E6;}
+</style>
+</head>
+<body>
+<iframe class="frame" id="frame" src="/index.html" title="390px preview"></iframe>
+<script>
+  var f = document.getElementById('frame');
+  f.addEventListener('load', function () {
+    var w = f.contentWindow, d = f.contentDocument;
+    var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+    f.style.height = h + 'px';
+    var q = new URLSearchParams(location.search);
+    if (q.get('y') !== null) w.scrollTo(0, Number(q.get('y')));
+    if (q.get('s')) {
+      var el = d.querySelector(q.get('s'));
+      if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 8);
+    }
+    var imgs = [].slice.call(d.images);
+    var broken = imgs.filter(function (i) { return !i.complete || i.naturalWidth === 0; })
+                     .map(function (i) { return i.getAttribute('src'); });
+    window.__report = {
+      docHeight: h,
+      scrollWidth: d.documentElement.scrollWidth,
+      clientWidth: d.documentElement.clientWidth,
+      bodyScrollWidth: d.body.scrollWidth,
+      imgCount: imgs.length,
+      thumbCount: d.querySelectorAll('.pick-thumb').length,
+      pickCount: d.querySelectorAll('.pick').length,
+      broken: broken,
+      title: d.querySelector('.picks-title') ? d.querySelector('.picks-title').textContent : null,
+      catSub: d.querySelector('.cat-sub') ? d.querySelector('.cat-sub').textContent : null,
+      disclosure: d.querySelector('.disclosure p:last-child') ? d.querySelector('.disclosure p:last-child').textContent : null
+    };
+  });
+</script>
+</body>
+</html>
