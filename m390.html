@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>mobile preview 390</title>
+<style>
+  html,body{margin:0;padding:0;background:#E9E4D8;}
+  .frame{width:390px;display:block;border:0;background:#F6F1E6;}
+</style>
+</head>
+<body>
+<iframe class="frame" id="frame" src="/index.html" title="390px preview"></iframe>
+<script>
+  var f = document.getElementById('frame');
+  f.addEventListener('load', function () {
+    var w = f.contentWindow, d = f.contentDocument;
+    var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+    f.style.height = h + 'px';
+    var q = new URLSearchParams(location.search);
+    if (q.get('y') !== null) w.scrollTo(0, Number(q.get('y')));
+    if (q.get('s')) {
+      var el = d.querySelector(q.get('s'));
+      if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 8);
+    }
+    var imgs = [].slice.call(d.images);
+    var broken = imgs.filter(function (i) { return !i.complete || i.naturalWidth === 0; })
+                     .map(function (i) { return i.getAttribute('src'); });
+    var picks = [].slice.call(d.querySelectorAll('.pick'));
+    var descs = [].slice.call(d.querySelectorAll('.pick-desc'));
+    var el11 = d.querySelector('.pick-num');
+    var p11 = null;
+    picks.forEach(function (p) {
+      var n = p.querySelector('.pick-num');
+      if (n && n.textContent.trim() === '11') p11 = p;
+    });
+    var geo = null;
+    if (p11) {
+      var r = p11.getBoundingClientRect();
+      var desc = p11.querySelector('.pick-desc');
+      var dr = desc ? desc.getBoundingClientRect() : null;
+      var cs = desc ? w.getComputedStyle(desc) : null;
+      geo = {
+        pickW: r.width,
+        pickH: r.height,
+        descW: dr ? dr.width : null,
+        descH: dr ? dr.height : null,
+        descText: desc ? desc.textContent : null,
+        descLines: desc && cs ? Math.round(dr.height / parseFloat(cs.lineHeight)) : null,
+        descOverflowX: desc ? (desc.scrollWidth - desc.clientWidth) : null,
+        descScrollH: desc ? desc.scrollHeight : null,
+        pickScrollW: p11.scrollWidth,
+        pickClientW: p11.clientWidth
+      };
+    }
+    var over = picks.map(function (p, i) {
+      return { i: i + 1, ovf: p.scrollWidth - p.clientWidth };
+    }).filter(function (o) { return o.ovf > 1; });
+    window.__report = {
+      docHeight: h,
+      scrollWidth: d.documentElement.scrollWidth,
+      clientWidth: d.documentElement.clientWidth,
+      bodyScrollWidth: d.body.scrollWidth,
+      imgCount: imgs.length,
+      thumbCount: d.querySelectorAll('.pick-thumb').length,
+      pickCount: picks.length,
+      broken: broken,
+      overflowingPicks: over,
+      pick11: geo
+    };
+  });
+</script>
+</body>
+</html>
