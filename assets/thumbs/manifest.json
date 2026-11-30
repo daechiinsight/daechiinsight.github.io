@@ -1,68 +1,76 @@
 {
- "note": "추천템 30개 썸네일 원본 URL (2026-11-28 수집). 쿠팡=상품 페이지 og:image, 네이버=브랜드스토어 상품 페이지 og:image.",
+ "note": "추천템 30개 썸네일 원본 URL (2026-11-28 수집). 쿠팡=상품 페이지 og:image, 네이버=브랜드스토어 상품 페이지 og:image. 2026-11-30 하이웰 초유 츄어블을 01번으로 추가하며 1~30번을 2~31번으로 재번호.",
  "items": [
   {
    "no": 1,
+   "store": "naver",
+   "pid": "342742165",
+   "src": null,
+   "src_note": "하이웰코리아 스토어 상품컷 직접 저장(2026-11-30). naver.me 링크가 브랜드커넥트 SPA라 og:image 없음 — 원본 파일 work/hiwell/103760423090018945_1738056915.jpg (1000x1000)에서 120x120 크롭",
+   "name": "하이웰 뉴질랜드 초유 츄어블 Plus 120정"
+  },
+  {
+   "no": 2,
    "store": "coupang",
    "pid": "9285308702",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/5c33/1ef040fde2791393b4e3d9c151fedafb7002d86f191509374427c75e9413.jpg"
   },
   {
-   "no": 2,
+   "no": 3,
    "store": "coupang",
    "pid": "9172042191",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/2cff/bfecf5843305421c118eaeee3a545d11a1b52bd52faad7a9611b25959878.jpg"
   },
   {
-   "no": 3,
+   "no": 4,
    "store": "coupang",
    "pid": "8158703290",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/ad06/6d576ae1892e63d8a681cbf79a5d4eb0137248fe04c30d80d64c4ac8d304.png"
   },
   {
-   "no": 4,
+   "no": 5,
    "store": "coupang",
    "pid": "7163915464",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/82de/10b75e4978a1677620934305f099ce7f3758fa46ab886208d189eaea5805.jpg"
   },
   {
-   "no": 5,
+   "no": 6,
    "store": "coupang",
    "pid": "8814751491",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/253459162711055-f82f78cc-cc99-402b-8410-7e854cb51970.jpg"
   },
   {
-   "no": 6,
+   "no": 7,
    "store": "naver",
    "pid": "5025636366",
    "src": "https://shop-phinf.pstatic.net/20260330_135/1774865075543GhoSx_JPEG/7021418651624974_1548107128.jpg?type=o1000"
   },
   {
-   "no": 7,
+   "no": 8,
    "store": "coupang",
    "pid": "85235181",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/112413529814596-d393ea95-4179-489b-aba4-58808a5b6d1b.jpg"
   },
   {
-   "no": 8,
+   "no": 9,
    "store": "coupang",
    "pid": "5514126693",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/1kqludda/1ed62e981da343339ffea22a4efb4a1d.jpg"
   },
   {
-   "no": 9,
+   "no": 10,
    "store": "coupang",
    "pid": "6939105223",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/c740/59c6c98c3f4e873ffbfe2a9e1e5bc13b9cc1c2dfc794368ecf92de84c212.jpg"
   },
   {
-   "no": 10,
+   "no": 11,
    "store": "coupang",
    "pid": "9203029237",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/7a65/b8098ecaf29f82fad6d83c6c96b797e2bea3bae3008fe1670eeb5077e7b1.png"
   },
   {
-   "no": 11,
+   "no": 12,
    "store": "coupang",
    "pid": "172058172",
    "src": "https://thumbnail14.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/337c/14ab250f328649eecd68eb9f9ce89c006f62af5598b25fd0d9241a266ed9.jpg",
@@ -70,115 +78,115 @@
    "note": "2026-11-29 네임코코 방수네임스티커 실속구성 패키지(SP4 홀로그램종합세트 288개입)로 교체"
   },
   {
-   "no": 12,
+   "no": 13,
    "store": "coupang",
    "pid": "9244364393",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/dbaf/5d4dd5d22c9f6ad1b996f996a5b4c06c605dcff46c424d7dcd4df80696a6.jpg"
   },
   {
-   "no": 13,
+   "no": 14,
    "store": "naver",
    "pid": "10566538180",
    "src": "https://shop-phinf.pstatic.net/20240705_160/1720144784988ES93C_JPEG/24572850275981111_1615512532.jpg?type=o1000"
   },
   {
-   "no": 14,
+   "no": 15,
    "store": "naver",
    "pid": "12598296520",
    "src": "LOCAL:downloads/sc_item_2_timer.png"
   },
   {
-   "no": 15,
+   "no": 16,
    "store": "naver",
    "pid": "10840446359",
    "src": "https://shop-phinf.pstatic.net/20240905_147/1725533481056yL2s5_JPEG/8541082669646161_2000144545.jpg?type=o1000"
   },
   {
-   "no": 16,
+   "no": 17,
    "store": "naver",
    "pid": "2146889712",
    "src": "LOCAL:downloads/sc_item_3_probiotics.jpg"
   },
   {
-   "no": 17,
+   "no": 18,
    "store": "naver",
    "pid": "4716567795",
    "src": "LOCAL:downloads/sc_item_1_ginseng.jpg"
   },
   {
-   "no": 18,
+   "no": 19,
    "store": "naver",
    "pid": "11750751308",
    "src": "https://shop-phinf.pstatic.net/20260508_100/1778204701926qPuNG_JPEG/4367105708084696_1215949550.jpg?type=o1000"
   },
   {
-   "no": 19,
+   "no": 20,
    "store": "coupang",
    "pid": "9816504984",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/23ea/bc80659e5aac4d3e8cf27ff95e48388ee7d07cac8f931bb7cdb14c05f352.jpg"
   },
   {
-   "no": 20,
+   "no": 21,
    "store": "coupang",
    "pid": "8631601073",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/1ee2/707f8830279cc8214c2e5ebfcda0ea7a7ee1439f4087209df6803b3c3f5e.jpg"
   },
   {
-   "no": 21,
+   "no": 22,
    "store": "coupang",
    "pid": "7747367781",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/6463/35f51c3b3856d0b061c0c9add856c12c28626b5feec24b7c9717e480141c.jpg"
   },
   {
-   "no": 22,
+   "no": 23,
    "store": "coupang",
    "pid": "8401053876",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/d52c/92b12c755c089b0a89275f93023051d3ca9884b8c4e1f99b709490e4e50e.jpg"
   },
   {
-   "no": 23,
+   "no": 24,
    "store": "coupang",
    "pid": "8391405440",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2024/10/11/12/9/40685451-b15f-4726-bd6e-c27148acf154.jpg"
   },
   {
-   "no": 24,
+   "no": 25,
    "store": "coupang",
    "pid": "8103328197",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2697132472565847-10f76210-830e-47e9-872f-0e9cb524fe7f.jpg"
   },
   {
-   "no": 25,
+   "no": 26,
    "store": "coupang",
    "pid": "8511278000",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/3f92/05749fc782cdd93168175478b19f5b3308cd4ff9ca181c8f0fe40b80a3ee.PNG"
   },
   {
-   "no": 26,
+   "no": 27,
    "store": "coupang",
    "pid": "6671620210",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/3058942032109367-6a7a9c1b-a16a-4b2b-892a-9838c827af7b.jpg"
   },
   {
-   "no": 27,
+   "no": 28,
    "store": "coupang",
    "pid": "1035861",
    "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/27116514433611-7489871d-9af7-48e8-abfb-5e8464a61fb6.png"
   },
   {
-   "no": 28,
+   "no": 29,
    "store": "naver",
    "pid": "13053950077",
    "src": "https://shop-phinf.pstatic.net/20260518_78/1779079150630r8u5v_PNG/57876488936950926_1375584944.png?type=o1000"
   },
   {
-   "no": 29,
+   "no": 30,
    "store": "naver",
    "pid": "5941630587",
    "src": "https://shop-phinf.pstatic.net/20241024_156/1729728775596Dc9IO_JPEG/63861706691149030_1727533048.jpg?type=o1000"
   },
   {
-   "no": 30,
+   "no": 31,
    "store": "naver",
    "pid": "11722338279",
    "src": "https://shop-phinf.pstatic.net/20251231_46/1767111128926cp5Gw_JPEG/38044266071681994_397300094.jpg?type=o1000"
