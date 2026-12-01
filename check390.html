@@ -11,11 +11,12 @@
 </style>
 </head>
 <body>
-<iframe id="frame" src="./index.html" title="390px 미리보기"></iframe>
+<iframe id="frame" title="390px 미리보기"></iframe>
 <div id="out">measuring…</div>
 <script>
 const f = document.getElementById('frame');
 const out = document.getElementById('out');
+f.src = './index.html?bust=' + Date.now();
 f.addEventListener('load', () => {
   try {
     const d = f.contentDocument, w = f.contentWindow;
