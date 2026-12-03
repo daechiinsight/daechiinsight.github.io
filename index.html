@@ -687,10 +687,43 @@
   }
   .disclosure p{margin:0;}
   .disclosure p + p{margin-top:4px;}
+
+  /* ── 대가성 문구 (최상단 고지) ────────────────────── */
+  .disclosure-top{
+    display:block;
+    margin:0 0 clamp(24px,5.4vw,32px);
+    padding:clamp(15px,4vw,18px) clamp(16px,4.4vw,20px);
+    border-radius:16px;
+    background:var(--ink);
+    color:#FFF6E4;
+    border:1px solid rgba(168,132,73,.62);
+    box-shadow:0 2px 4px rgba(22,48,42,.08), 0 16px 30px -18px rgba(22,48,42,.72);
+    font-size:clamp(16.5px,4.6vw,18px);
+    font-weight:700;
+    line-height:1.62;
+    letter-spacing:-.015em;
+    text-align:center;
+    text-wrap:pretty;
+  }
+  .disclosure-top .dt-label{
+    display:block;
+    margin:0 0 6px;
+    font-family:var(--font-latin);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#EDCE8E;
+  }
 </style> 
 </head>
 <body>
 <main class="page" aria-labelledby="title">
+
+  <div class="disclosure-top" role="note" aria-label="쿠팡 파트너스 대가성 문구">
+    <span class="dt-label">쿠팡 파트너스 안내</span>
+    이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  </div>
 
   <header class="hero">
     <p class="eyebrow">Daechi Insight</p>
@@ -1801,7 +1834,6 @@
     </div>
 
     <div class="disclosure">
-      <p>이 페이지의 추천 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p>이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
       <p>상품 가격은 2026년 11월 28일 확인 기준이며, 카톡방 추천템 01~09·12~15번은 네이버, 10·11·16~18번은 쿠팡 판매가로 11월 30일 확인했고, 19~25번은 12월 1일, 26~28번은 12월 3일 확인했습니다. 판매처 사정에 따라 달라질 수 있습니다.</p>
     </div>
