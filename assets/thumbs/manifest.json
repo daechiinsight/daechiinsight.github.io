@@ -1,0 +1,318 @@
+{
+ "note": "추천템 47개 썸네일 원본 URL (2026-11-28 수집, 01~12번 카톡방 추천템은 2026-11-30 추가·수집. 2026-11-30 3·7·42번 삭제 후 01~39로 재번호, 같은 날 11·12번 뷰티템 추가로 01~41 재번호, 이어서 카톡방 추천템 13~19번 책가방 7종을 추가하고 01~48로 재번호, 이어서 카톡방 추천템 20번 샤넬 립컬러를 추가하고 01~49로 재번호, 이어서 샤넬 립컬러와 끌레드뽀보떼 코렉팅 크림 베일을 빼고 01~47로 재번호). 쿠팡=상품 페이지 og:image 또는 상품 이미지, 네이버=브랜드스토어/스마트스토어 상품 대표이미지. 2TB J3은 상품 이미지 중 흰배경 상품컷 사용, 리훈 플래너는 대표이미지에서 제품 부분 크롭, 벤타 에어워셔는 흰색 단독 상품컷에서 제품 부분 크롭, 연작 베이스 프렙은 사은품 합성본 대신 단독 상품컷에서 제품 부분 크롭. 12·15·16·18번은 착용컷·합성컷에서 상품 부분만 크롭. 이어서 2026-12-01 카톡방 추천템 8종을 19~26번으로 추가해 55선이 되었다가, 19번 케라스타즈 방 크로놀로지스트 샴푸를 지연님 지시로 빼고 01~54로 재번호.",
+ "items": [
+  {
+   "no": 1,
+   "store": "naver",
+   "pid": "342742165",
+   "src": null,
+   "src_note": "하이웰코리아 스토어 상품컷 직접 저장(2026-11-30). naver.me 링크가 브랜드커넥트 SPA라 og:image 없음 — 원본 파일 work/hiwell/103760423090018945_1738056915.jpg (1000x1000)에서 120x120 크롭",
+   "name": "하이웰 뉴질랜드 초유 츄어블 Plus 120정"
+  },
+  {
+   "no": 2,
+   "store": "naver",
+   "pid": "11483763324",
+   "src": "https://shop-phinf.pstatic.net/20250217_289/1739771513900aCFu6_JPEG/26588483761812160_1974905125.jpg?type=o1000_webp",
+   "name": "브라더 DCP-T536DW 정품 무한잉크복합기"
+  },
+  {
+   "no": 3,
+   "store": "naver",
+   "pid": "8591568124",
+   "src": "https://shop-phinf.pstatic.net/20230523_110/168482638977431gzM_JPEG/12163782555582052_464135049.jpg?type=o1000_webp",
+   "name": "브라더 정품잉크 4색 세트 (BTD60BK + BT5000)"
+  },
+  {
+   "no": 4,
+   "store": "naver",
+   "pid": "13751451659",
+   "src": "https://shop-phinf.pstatic.net/20260908_239/1788846545854pdQln_PNG/122979408995929612_1528536875.png?type=o1000_webp",
+   "name": "LG그램16 16Z90S (Ultra7 · 16GB · 256GB · 윈도11)"
+  },
+  {
+   "no": 5,
+   "store": "naver",
+   "pid": "13645949761",
+   "src": "https://shop-phinf.pstatic.net/20260629_252/1782695448134IiHCV_JPEG/116828297261095318_1931252027.jpg?type=o1000_webp",
+   "name": "삼성 외장하드 NEW J3 2TB (USB-C)"
+  },
+  {
+   "no": 6,
+   "store": "naver",
+   "pid": "282299420",
+   "src": "https://shop-phinf.pstatic.net/20251125_219/17640536680672fu5o_JPEG/18228920867853755_1594509281.jpg?type=o1000_webp",
+   "name": "베베숲 아기물티슈 센시티브 캡형 80매 10팩"
+  },
+  {
+   "no": 7,
+   "store": "naver",
+   "pid": "7402685369",
+   "src": "https://shop-phinf.pstatic.net/20230516_99/1684214562978ldMbu_JPEG/2718638970869780_1215535407.jpeg?type=o1000_webp",
+   "name": "리훈 곰부 세우는 체크리스트 위클리 탁상 플래너"
+  },
+  {
+   "no": 8,
+   "store": "naver",
+   "pid": "13675584596",
+   "src": "https://shop-phinf.pstatic.net/20261023_242/1792734183793fhxc5_PNG/47408638695546659_401021693.png?type=o1000_webp",
+   "name": "2027년 인디고 프리즘 B6 위클리 다이어리"
+  },
+  {
+   "no": 9,
+   "store": "naver",
+   "pid": "12138964730",
+   "src": "https://shop-phinf.pstatic.net/20250722_274/1753166731104QKJ7f_JPEG/38123651193301400_1338034507.jpg?type=o1000",
+   "src_note": "상품 대표이미지는 흰색·검정 두 컬러가 함께 나온 합성컷이라, 상품 추가이미지 중 흰색 단독컷(1000x1000)에서 제품 부분 833x833 크롭 → 120x120 (2026-11-30)",
+   "name": "벤타 에어워셔 LW 45 가습기 공기청정기 Venta"
+  },
+  {
+   "no": 10,
+   "store": "coupang",
+   "pid": "8774636670",
+   "src": "https://thumbnail8.coupangcdn.com/thumbnails/remote/492x492ex/image/rs_quotation_api/v3ovrjmu/9614dabfbda340c6851650223f427e85.jpg",
+   "src_note": "쿠팡 상품 대표이미지 1000x1000ex에서 제품 부분 910x910 크롭 → 120x120 (2026-11-30)",
+   "name": "라문 아물레또 오리지널 AMGO 책상 스탠드 (스노우화이트+뉴트럴화이트)"
+  },
+  {
+   "no": 11,
+   "store": "coupang",
+   "pid": "9706953007",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/130533828444579-b66ad806-7ab4-425c-b250-f259fcae8d7a.jpg",
+   "src_note": "쿠팡 상품 이미지 중 흰배경 단독 상품컷에서 제품 부분만 크롭해 120x120(2026-11-30, 사은품 합성본 제외)",
+   "name": "연작 스킨 퍼펙팅 프로텍티브 베이스 프렙 40ml"
+  },
+  {
+   "no": 12,
+   "store": "naver",
+   "pid": "11898014102",
+   "src": "https://shop-phinf.pstatic.net/20250528_135/1748441018153bhFWO_JPEG/32714623022855053_1752677286.jpg?type=o1000_webp",
+   "src_note": "파피 PAPI 스마트스토어 대표이미지(1000x1000)에서 착용컷 부분을 520x520 크롭해 120x120 (2026-11-30)",
+   "name": "노스페이스 미니샷 백팩 (NM2DR03A)"
+  },
+  {
+   "no": 13,
+   "store": "naver",
+   "pid": "13660718594",
+   "src": "https://shop-phinf.pstatic.net/20260713_238/1783906530723bRKoq_JPEG/118639189704580034_619022315.jpg?type=o1000_webp",
+   "src_note": "뉴발란스키즈 공식몰 대표이미지(1000x1000, 흰배경 단독 상품컷) 그대로 120x120 (2026-11-30)",
+   "name": "뉴발란스 키즈 고학년가방M (NK8AGF702U19)"
+  },
+  {
+   "no": 14,
+   "store": "naver",
+   "pid": "13031421135",
+   "src": "https://shop-phinf.pstatic.net/20260401_102/17750267510499mDLw_JPEG/109159579208695935_958226959.jpg?type=o1000",
+   "src_note": "D-BLISS 스마트스토어 대표이미지(1000x1000, 검정·베이지 두 컬러 합성컷)에서 검정 단독컷 부분 525x525 크롭해 120x120 (2026-11-30)",
+   "name": "내셔널지오그래픽 키즈 어드벤쳐 백팩"
+  },
+  {
+   "no": 15,
+   "store": "naver",
+   "pid": "12350075454",
+   "src": "https://shop-phinf.pstatic.net/20250904_41/1756964033029EJooj_JPEG/12549061019258952_253365648.jpg?type=o1000",
+   "src_note": "뉴욕트레이딩 대표이미지(1000x1000, 착용컷+컬러칩 합성)에서 핑크 백팩 착용 부분 470x470 크롭해 120x120 (2026-11-30)",
+   "name": "잔스포츠 슈퍼브레이크 플러스 백팩"
+  },
+  {
+   "no": 16,
+   "store": "coupang",
+   "pid": "5176327243",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/c9e4/e1ec92c803e9aee6cda599fffe82317ecd69269569984bde4e4fac598a06.png",
+   "src_note": "쿠팡 상품 대표이미지(640x640)에서 백팩+보조가방 부분 450x450 크롭해 120x120 (2026-11-30)",
+   "name": "디스커버리 키즈 버블2.0 백팩 + 보조가방 (핑크)"
+  },
+  {
+   "no": 17,
+   "store": "coupang",
+   "pid": "9661840362",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/07/22/18/7/836ea3ed-f468-4b7b-a8a1-2311f89da477.jpg",
+   "src_note": "쿠팡 상품 대표이미지(640x640, 흰배경 단독 상품컷) 그대로 120x120 (2026-11-30)",
+   "name": "캉골 키즈 윈 백팩 RE 0007 (블랙)"
+  },
+  {
+   "no": 18,
+   "store": "coupang",
+   "pid": "9126933412",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/8ab9/c4fd9aab089e5c6bc9b7314fe4f25640b69ba44d9e4a3c9bb3e189a89147.jpg",
+   "src_note": "쿠팡 상품 대표이미지(640x640, 착용컷+컬러칩 합성)에서 검정 백팩 착용 부분 500x500 크롭해 120x120 (2026-11-30)",
+   "name": "이스트팩 패디드 파커 24L"
+  },
+  {
+   "no": 19,
+   "store": "coupang",
+   "pid": "9285308702",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/5c33/1ef040fde2791393b4e3d9c151fedafb7002d86f191509374427c75e9413.jpg"
+  },
+  {
+   "no": 20,
+   "store": "coupang",
+   "pid": "9172042191",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/2cff/bfecf5843305421c118eaeee3a545d11a1b52bd52faad7a9611b25959878.jpg"
+  },
+  {
+   "no": 21,
+   "store": "coupang",
+   "pid": "8158703290",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/ad06/6d576ae1892e63d8a681cbf79a5d4eb0137248fe04c30d80d64c4ac8d304.png"
+  },
+  {
+   "no": 22,
+   "store": "coupang",
+   "pid": "7163915464",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/82de/10b75e4978a1677620934305f099ce7f3758fa46ab886208d189eaea5805.jpg"
+  },
+  {
+   "no": 23,
+   "store": "coupang",
+   "pid": "8814751491",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/253459162711055-f82f78cc-cc99-402b-8410-7e854cb51970.jpg"
+  },
+  {
+   "no": 24,
+   "store": "naver",
+   "pid": "5025636366",
+   "src": "https://shop-phinf.pstatic.net/20260330_135/1774865075543GhoSx_JPEG/7021418651624974_1548107128.jpg?type=o1000"
+  },
+  {
+   "no": 25,
+   "store": "coupang",
+   "pid": "85235181",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/112413529814596-d393ea95-4179-489b-aba4-58808a5b6d1b.jpg"
+  },
+  {
+   "no": 26,
+   "store": "coupang",
+   "pid": "5514126693",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/1kqludda/1ed62e981da343339ffea22a4efb4a1d.jpg"
+  },
+  {
+   "no": 27,
+   "store": "coupang",
+   "pid": "6939105223",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/c740/59c6c98c3f4e873ffbfe2a9e1e5bc13b9cc1c2dfc794368ecf92de84c212.jpg"
+  },
+  {
+   "no": 28,
+   "store": "coupang",
+   "pid": "9203029237",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/7a65/b8098ecaf29f82fad6d83c6c96b797e2bea3bae3008fe1670eeb5077e7b1.png"
+  },
+  {
+   "no": 29,
+   "store": "coupang",
+   "pid": "172058172",
+   "src": "https://thumbnail14.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/337c/14ab250f328649eecd68eb9f9ce89c006f62af5598b25fd0d9241a266ed9.jpg",
+   "itemId": "491881192",
+   "note": "2026-11-29 네임코코 방수네임스티커 실속구성 패키지(SP4 홀로그램종합세트 288개입)로 교체"
+  },
+  {
+   "no": 30,
+   "store": "coupang",
+   "pid": "9244364393",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/dbaf/5d4dd5d22c9f6ad1b996f996a5b4c06c605dcff46c424d7dcd4df80696a6.jpg"
+  },
+  {
+   "no": 31,
+   "store": "naver",
+   "pid": "10566538180",
+   "src": "https://shop-phinf.pstatic.net/20240705_160/1720144784988ES93C_JPEG/24572850275981111_1615512532.jpg?type=o1000"
+  },
+  {
+   "no": 32,
+   "store": "naver",
+   "pid": "12598296520",
+   "src": "LOCAL:downloads/sc_item_2_timer.png"
+  },
+  {
+   "no": 33,
+   "store": "naver",
+   "pid": "10840446359",
+   "src": "https://shop-phinf.pstatic.net/20240905_147/1725533481056yL2s5_JPEG/8541082669646161_2000144545.jpg?type=o1000"
+  },
+  {
+   "no": 34,
+   "store": "naver",
+   "pid": "2146889712",
+   "src": "LOCAL:downloads/sc_item_3_probiotics.jpg"
+  },
+  {
+   "no": 35,
+   "store": "naver",
+   "pid": "4716567795",
+   "src": "LOCAL:downloads/sc_item_1_ginseng.jpg"
+  },
+  {
+   "no": 36,
+   "store": "naver",
+   "pid": "11750751308",
+   "src": "https://shop-phinf.pstatic.net/20260508_100/1778204701926qPuNG_JPEG/4367105708084696_1215949550.jpg?type=o1000"
+  },
+  {
+   "no": 37,
+   "store": "coupang",
+   "pid": "9816504984",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/23ea/bc80659e5aac4d3e8cf27ff95e48388ee7d07cac8f931bb7cdb14c05f352.jpg"
+  },
+  {
+   "no": 38,
+   "store": "coupang",
+   "pid": "8631601073",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/1ee2/707f8830279cc8214c2e5ebfcda0ea7a7ee1439f4087209df6803b3c3f5e.jpg"
+  },
+  {
+   "no": 39,
+   "store": "coupang",
+   "pid": "7747367781",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/6463/35f51c3b3856d0b061c0c9add856c12c28626b5feec24b7c9717e480141c.jpg"
+  },
+  {
+   "no": 40,
+   "store": "coupang",
+   "pid": "8401053876",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/d52c/92b12c755c089b0a89275f93023051d3ca9884b8c4e1f99b709490e4e50e.jpg"
+  },
+  {
+   "no": 41,
+   "store": "coupang",
+   "pid": "8391405440",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2024/10/11/12/9/40685451-b15f-4726-bd6e-c27148acf154.jpg"
+  },
+  {
+   "no": 42,
+   "store": "coupang",
+   "pid": "8103328197",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2697132472565847-10f76210-830e-47e9-872f-0e9cb524fe7f.jpg"
+  },
+  {
+   "no": 43,
+   "store": "coupang",
+   "pid": "8511278000",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/3f92/05749fc782cdd93168175478b19f5b3308cd4ff9ca181c8f0fe40b80a3ee.PNG"
+  },
+  {
+   "no": 44,
+   "store": "coupang",
+   "pid": "6671620210",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/3058942032109367-6a7a9c1b-a16a-4b2b-892a-9838c827af7b.jpg"
+  },
+  {
+   "no": 45,
+   "store": "coupang",
+   "pid": "1035861",
+   "src": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/27116514433611-7489871d-9af7-48e8-abfb-5e8464a61fb6.png"
+  },
+  {
+   "no": 46,
+   "store": "naver",
+   "pid": "13053950077",
+   "src": "https://shop-phinf.pstatic.net/20260518_78/1779079150630r8u5v_PNG/57876488936950926_1375584944.png?type=o1000"
+  },
+  {
+   "no": 47,
+   "store": "naver",
+   "pid": "5941630587",
+   "src": "https://shop-phinf.pstatic.net/20241024_156/1729728775596Dc9IO_JPEG/63861706691149030_1727533048.jpg?type=o1000"
+  }
+ ]
+}

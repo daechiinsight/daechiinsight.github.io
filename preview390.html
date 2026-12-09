@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>390 확인용 harness (임시)</title>
+<style>
+  html,body{margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:system-ui}
+  .row{display:flex;gap:24px;align-items:flex-start}
+  .ph{width:390px;height:844px;border-radius:38px;overflow:hidden;box-shadow:0 0 0 10px #222,0 20px 60px rgba(0,0,0,.6);background:#000}
+  iframe{width:390px;height:844px;border:0;display:block;background:#fff}
+  .cap{color:#bbb;font-size:12px;text-align:center;margin-top:8px}
+  button{margin:6px 4px 0;padding:8px 12px;border-radius:8px;border:0;background:#b91c1c;color:#fff;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="row">
+  <div>
+    <div class="ph"><iframe id="f"></iframe></div>
+    <div class="cap" id="cap">390×844</div>
+    <div style="text-align:center"><button onclick="location.reload()">reload</button><button onclick="var f=document.getElementById('f');f.contentWindow.localStorage.removeItem('dch_k');f.src=(new URLSearchParams(location.search)).get('u')+'?reset='+Date.now()">reset lock</button></div>
+  </div>
+</div>
+<script>
+  var u = new URLSearchParams(location.search).get('u') || '/special/';
+  document.getElementById('cap').textContent = u + ' 390×844';
+  document.getElementById('f').src = u;
+</script>
+</body>
+</html>
