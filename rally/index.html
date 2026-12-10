@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="국민유니버스 일정 중 국민의힘 주최 집회만 골라 보여줍니다. 당 주최 최우선, 시·도당·의원·최고위원 주최, 전국 집회만." />
 <link rel="icon" href="data:," />
-<title>국민의힘 집회만</title>
+<title>🇰🇷 국민의힘 집회만 🇰🇷</title>
 <style>
   :root{
     --red:#d9232e; --red-dark:#b3121f; --red-soft:#fdecec;
@@ -122,67 +122,77 @@
     background:var(--red);color:#fff;border-radius:10px;padding:0 20px;
     text-decoration:none;font-weight:800;font-size:14.5px}
   footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--sub)}
+  .flag-strip{display:flex;justify-content:space-between;overflow:hidden;white-space:nowrap;
+    font-size:21px;line-height:1.25;padding:10px 2px 2px;user-select:none}
+  .flag-strip span{flex:none}
+  .flag-strip.small{font-size:17px;padding:14px 2px 0}
+  .dm .flag-row{font-size:22px;letter-spacing:6px;margin-bottom:8px;user-select:none}
+  footer .flag-row{font-size:19px;letter-spacing:5px;margin-bottom:6px;user-select:none}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="flag-strip" aria-hidden="true"><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span></div>
 
   <a class="coupang" id="coupangBanner" href="https://daechiinsight.github.io/" target="_blank" rel="noopener">
     <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <span class="bar">열일하는 방장을 위해 쿠팡 구매 부탁드려요 🛒<span class="go">추천템 보러가기 →</span></span>
+    <span class="bar">🇰🇷 열일하는 방장을 위해 쿠팡 구매 부탁드려요 🛒<span class="go">추천템 보러가기 → 🇰🇷</span></span>
   </a>
 
   <header>
-    <h1>국민의힘 집회<span class="only">만</span></h1>
-    <p class="subtitle">국민유니버스 앞으로 일정 <b>162개</b> 중 국민의힘 집회 <b>3개</b></p>
+    <h1><span aria-hidden="true">🇰🇷🇰🇷</span> 국민의힘 집회<span class="only">만</span> <span aria-hidden="true">🇰🇷🇰🇷</span></h1>
+    <p class="subtitle">🇰🇷 국민유니버스 앞으로 일정 <b>162개</b> 중 국민의힘 집회 <b>3개</b> 🇰🇷</p>
     <div class="meta">
-      <span>마지막 갱신 <b>12월 11일 오전 7:40</b> (한국시간) · 1시간마다 갱신</span>
-      <span>조회수 <b id="viewCount">–</b></span>
+      <span>🇰🇷 마지막 갱신 <b>12월 11일 오전 7:40</b> (한국시간) · 1시간마다 갱신</span>
+      <span>🇰🇷 조회수 <b id="viewCount">–</b></span>
     </div>
   </header>
 
   <nav class="filters" id="filters" aria-label="지역 필터">
-    <button type="button" data-region="전체" aria-pressed="true">전체</button>
-    <button type="button" data-region="서울" aria-pressed="false">서울</button>
-    <button type="button" data-region="경상" aria-pressed="false">경상</button>
+    <button type="button" data-region="전체" aria-pressed="true">🇰🇷 전체</button>
+    <button type="button" data-region="서울" aria-pressed="false">🇰🇷 서울</button>
+    <button type="button" data-region="경상" aria-pressed="false">🇰🇷 경상</button>
   </nav>
-  <input class="search" id="search" type="search" placeholder="집회 검색 (제목·장소·주최)" aria-label="집회 검색" />
+  <input class="search" id="search" type="search" placeholder="🇰🇷 집회 검색 (제목·장소·주최) 🇰🇷" aria-label="집회 검색" />
 
   <main id="list"></main>
 
+  <div class="flag-strip small" aria-hidden="true"><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span><span>🇰🇷</span></div>
+
   <section class="rule">
-    <h2>고르는 기준</h2>
+    <h2>🇰🇷 고르는 기준 🇰🇷🇰🇷</h2>
     <ol>
-      <li>전국 모든 지역, <b>집회 형태만</b> — 토론회·세미나·기자회견·간담회·청문회·포럼·모임은 제외</li>
-      <li>1순위 당 주최 (주최란이 ‘국민의힘’)</li>
-      <li>2순위 시·도당 주최</li>
-      <li>3순위 국민의힘 국회의원 주최 (주최란에 의원 이름)</li>
-      <li>4순위 최고위원 주최</li>
+      <li>🇰🇷 전국 모든 지역, <b>집회 형태만</b> — 토론회·세미나·기자회견·간담회·청문회·포럼·모임은 제외</li>
+      <li>🇰🇷 1순위 당 주최 (주최란이 ‘국민의힘’)</li>
+      <li>🇰🇷 2순위 시·도당 주최</li>
+      <li>🇰🇷 3순위 국민의힘 국회의원 주최 (주최란에 의원 이름)</li>
+      <li>🇰🇷 4순위 최고위원 주최</li>
     </ol>
     <p style="margin:8px 0 0">시민단체·기타 단체 주최는 빼요. 같은 순위 안에서는 시간순이에요.<br>
-    출처: <a href="https://kukmin.libertysocial.co.kr/events" target="_blank" rel="noopener">국민유니버스 일정</a> · 1시간마다 새로고침해요.</p>
+    🇰🇷 출처: <a href="https://kukmin.libertysocial.co.kr/events" target="_blank" rel="noopener">국민유니버스 일정</a> · 1시간마다 새로고침해요.</p>
   </section>
 
   <section class="comments" aria-label="익명 댓글">
-    <h2>익명 댓글 <span class="cnt" id="commentCount"></span></h2>
-    <p class="guide">로그인 없이 익명으로 남길 수 있어요. 집회 후기·현장 소식을 적어주세요.</p>
+    <h2>🇰🇷 익명 댓글 🇰🇷 <span class="cnt" id="commentCount"></span></h2>
+    <p class="guide">🇰🇷 로그인 없이 익명으로 남길 수 있어요. 집회 후기·현장 소식을 적어주세요. 🇰🇷</p>
     <div class="comment-list" id="commentList">
-      <p class="comment-empty">댓글 불러오는 중…</p>
+      <p class="comment-empty">🇰🇷 댓글 불러오는 중… 🇰🇷</p>
     </div>
     <form class="comment-form" id="commentForm">
-      <input id="commentName" type="text" maxlength="20" placeholder="닉네임 (비우면 익명)" aria-label="닉네임" autocomplete="off" />
-      <textarea id="commentText" maxlength="300" placeholder="댓글을 입력하세요 (300자 이내)" aria-label="댓글 내용"></textarea>
+      <input id="commentName" type="text" maxlength="20" placeholder="🇰🇷 닉네임 (비우면 익명)" aria-label="닉네임" autocomplete="off" />
+      <textarea id="commentText" maxlength="300" placeholder="🇰🇷 댓글을 입력하세요 (300자 이내) 🇰🇷" aria-label="댓글 내용"></textarea>
       <p class="comment-msg" id="commentMsg" role="status"></p>
-      <button type="submit" id="commentSubmit">익명으로 댓글 달기</button>
+      <button type="submit" id="commentSubmit">🇰🇷 익명으로 댓글 달기 🇰🇷</button>
     </form>
   </section>
 
   <section class="dm">
-    <p>당원 가입 시 추천인이 필요하면<br>Instagram <b>@daechiinsight</b> 로 DM 주세요</p>
-    <a href="https://ig.me/m/daechiinsight" target="_blank" rel="noopener">Instagram DM 보내기</a>
+    <div class="flag-row" aria-hidden="true">🇰🇷🇰🇷🇰🇷🇰🇷🇰🇷</div>
+    <p>🇰🇷 당원 가입 시 추천인이 필요하면<br>Instagram <b>@daechiinsight</b> 로 DM 주세요 🇰🇷</p>
+    <a href="https://ig.me/m/daechiinsight" target="_blank" rel="noopener">🇰🇷 Instagram DM 보내기 🇰🇷</a>
   </section>
 
-  <footer>국민의힘 집회만 · 국민유니버스 일정 기준<br>made by 대치동 우파 교육카톡방 방장</footer>
+  <footer><div class="flag-row" aria-hidden="true">🇰🇷🇰🇷🇰🇷🇰🇷🇰🇷🇰🇷🇰🇷</div>🇰🇷 국민의힘 집회만 🇰🇷 · 국민유니버스 일정 기준 🇰🇷<br>🇰🇷 made by 대치동 우파 교육카톡방 방장 🇰🇷</footer>
 </div>
 
 <script>
@@ -231,7 +241,7 @@ function render(){
   });
   var list = document.getElementById("list");
   if (!items.length){
-    list.innerHTML = '<div class="empty">조건에 맞는 국민의힘 집회가 없어요.</div>';
+    list.innerHTML = '<div class="empty">🇰🇷🇰🇷 조건에 맞는 국민의힘 집회가 없어요. 🇰🇷🇰🇷</div>';
     return;
   }
   var html = "", lastTier = null;
@@ -239,27 +249,27 @@ function render(){
     if (r.tier !== lastTier){
       lastTier = r.tier;
       var cnt = items.filter(function(x){ return x.tier === r.tier; }).length;
-      html += '<div class="tier-head"><span class="rank">' + r.tier + '순위</span><h2>'
-        + esc(r.tierLabel) + '</h2><span class="cnt">' + cnt + '개</span></div>';
+      html += '<div class="tier-head"><span class="rank">🇰🇷 ' + r.tier + '순위</span><h2>🇰🇷 '
+        + esc(r.tierLabel) + ' 🇰🇷</h2><span class="cnt">🇰🇷 ' + cnt + '개</span></div>';
     }
     var c = counts[r.id] || { join:null, no:null, view:null };
     var v = votes[r.id] || null;
     html += '<article class="card' + (r.dayTag === "오늘" ? " today" : "") + '">'
-      + '<div class="date-row"><span>' + esc(r.dateLabel) + ' · ' + esc(r.time) + '</span>'
-      + (r.dayTag === "오늘" ? '<span class="badge-today">오늘</span>'
-        : r.dayTag === "내일" ? '<span class="badge-tomorrow">내일</span>' : "")
+      + '<div class="date-row"><span>🇰🇷 ' + esc(r.dateLabel) + ' · ' + esc(r.time) + ' 🇰🇷</span>'
+      + (r.dayTag === "오늘" ? '<span class="badge-today">🇰🇷 오늘</span>'
+        : r.dayTag === "내일" ? '<span class="badge-tomorrow">🇰🇷 내일</span>' : "")
       + '</div>'
-      + '<h3>' + esc(r.title) + '</h3>'
+      + '<h3>🇰🇷 ' + esc(r.title) + ' 🇰🇷</h3>'
       + '<div class="info">'
-      + '<span><b>' + esc(r.region) + '</b> · ' + esc(r.place) + '</span>'
-      + '<span>주최 <b>' + esc(r.organizer) + '</b> · 조회수 <b>' + fmt(c.view) + '</b> · 참여 <b>' + fmt(c.join) + '</b>명</span>'
+      + '<span>🇰🇷 <b>' + esc(r.region) + '</b> · ' + esc(r.place) + ' 🇰🇷</span>'
+      + '<span>🇰🇷 주최 <b>' + esc(r.organizer) + '</b> · 조회수 <b>' + fmt(c.view) + '</b> · 참여 <b>' + fmt(c.join) + '</b>명 🇰🇷</span>'
       + '</div>'
-      + '<details class="desc"><summary>상세 안내 보기</summary>' + esc(r.desc) + '</details>'
+      + '<details class="desc"><summary>🇰🇷 상세 안내 보기 🇰🇷</summary>' + esc(r.desc) + '</details>'
       + '<div class="rsvp">'
-      + '<button type="button" class="join" data-vote="join" data-id="' + r.id + '" aria-pressed="' + (v === "join") + '"' + (v ? " disabled" : "") + '>참여합니다 <span class="n">' + fmt(c.join) + '</span></button>'
-      + '<button type="button" class="no" data-vote="no" data-id="' + r.id + '" aria-pressed="' + (v === "no") + '"' + (v ? " disabled" : "") + '>불참합니다 <span class="n">' + fmt(c.no) + '</span></button>'
+      + '<button type="button" class="join" data-vote="join" data-id="' + r.id + '" aria-pressed="' + (v === "join") + '"' + (v ? " disabled" : "") + '>🇰🇷 참여합니다 <span class="n">' + fmt(c.join) + '</span> 🇰🇷</button>'
+      + '<button type="button" class="no" data-vote="no" data-id="' + r.id + '" aria-pressed="' + (v === "no") + '"' + (v ? " disabled" : "") + '>🇰🇷 불참합니다 <span class="n">' + fmt(c.no) + '</span> 🇰🇷</button>'
       + '</div>'
-      + '<a class="src" href="' + r.url + '" target="_blank" rel="noopener" data-click="original-' + r.id + '">국민유니버스에서 보기 →</a>'
+      + '<a class="src" href="' + r.url + '" target="_blank" rel="noopener" data-click="original-' + r.id + '">🇰🇷 국민유니버스에서 보기 → 🇰🇷</a>'
       + '</article>';
   });
   list.innerHTML = html;
@@ -318,16 +328,16 @@ function renderComments(){
   var cnt = document.getElementById("commentCount");
   if (commentItems === null){
     cnt.textContent = "";
-    box.innerHTML = '<p class="comment-empty">댓글을 불러오지 못했어요. 잠시 후 새로고침해주세요.</p>';
+    box.innerHTML = '<p class="comment-empty">🇰🇷 댓글을 불러오지 못했어요. 잠시 후 새로고침해주세요. 🇰🇷</p>';
     return;
   }
   cnt.textContent = commentItems.length ? commentItems.length + "개" : "";
   if (!commentItems.length){
-    box.innerHTML = '<p class="comment-empty">아직 댓글이 없어요. 첫 댓글을 남겨주세요.</p>';
+    box.innerHTML = '<p class="comment-empty">🇰🇷🇰🇷 아직 댓글이 없어요. 첫 댓글을 남겨주세요. 🇰🇷🇰🇷</p>';
     return;
   }
   box.innerHTML = commentItems.slice().reverse().map(function(c){
-    return '<div class="comment"><span class="who">' + esc(c.name || "익명") + '</span>'
+    return '<div class="comment"><span class="who">🇰🇷 ' + esc(c.name || "익명") + ' 🇰🇷</span>'
       + '<span class="when">' + esc(commentWhen(c.ts)) + '</span>'
       + '<p class="text">' + esc(c.text || "") + '</p></div>';
   }).join("");
@@ -380,7 +390,7 @@ document.getElementById("commentForm").addEventListener("submit", function(e){
   }).catch(function(){
     msgEl.textContent = "댓글을 달지 못했어요. 잠시 후 다시 시도해주세요.";
   }).then(function(){
-    btn.disabled = false; btn.textContent = "익명으로 댓글 달기";
+    btn.disabled = false; btn.textContent = "🇰🇷 익명으로 댓글 달기 🇰🇷";
   });
 });
 
