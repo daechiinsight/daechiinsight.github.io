@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="국민유니버스 일정 중 국민의힘 주최 집회만 골라 보여줍니다. 당 주최 최우선, 시·도당·의원·최고위원 주최, 전국 집회만." />
+<link rel="icon" href="data:," />
+<title>국민의힘 집회만</title>
+<style>
+  :root{
+    --red:#d9232e; --red-dark:#b3121f; --red-soft:#fdecec;
+    --bg:#f6f6f7; --card:#fff; --ink:#191b1e; --sub:#5c6168; --line:#e5e6e8;
+    --chip:#eef0f2; --ok:#0a7d42; --ok-soft:#e6f5ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --red:#ff4d57; --red-dark:#ff6b73; --red-soft:#3a1719;
+      --bg:#121315; --card:#1c1e21; --ink:#f2f3f4; --sub:#a7adb5; --line:#2c2f33;
+      --chip:#26292d; --ok:#3ecf82; --ok-soft:#14301f; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:14px;line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  a{color:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px 28px}
+
+  /* 쿠팡 배너 */
+  .coupang{display:block;text-decoration:none;margin:12px 0 0}
+  .coupang .disc{font-size:clamp(8px,2.3vw,10.5px);color:var(--sub);margin:0 2px 4px;
+    white-space:nowrap;letter-spacing:-.02em}
+  .coupang .bar{background:var(--red);color:#fff;border-radius:12px;padding:11px 12px;
+    display:flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap;
+    letter-spacing:-.03em;font-size:clamp(11px,2.95vw,14.5px)}
+  .coupang .bar .go{margin-left:auto;font-weight:600;opacity:.92;white-space:nowrap;
+    font-size:clamp(10px,2.75vw,12.5px)}
+
+  header{padding:18px 2px 4px}
+  h1{font-size:25px;margin:0;letter-spacing:-.02em}
+  h1 .only{color:var(--red)}
+  .subtitle{margin:5px 0 0;color:var(--sub);font-size:13px}
+  .subtitle b{color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font-size:12.5px;color:var(--sub)}
+  .meta b{color:var(--red);font-variant-numeric:tabular-nums}
+
+  /* 필터 */
+  .filters{display:flex;gap:6px;margin:14px 0 8px;flex-wrap:wrap}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:0 14px;min-height:36px;font-size:13px;font-weight:600;cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .search{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:10px;padding:0 12px;min-height:40px;font-size:14px}
+  .search::placeholder{color:var(--sub)}
+
+  .tier-head{display:flex;align-items:baseline;gap:8px;margin:20px 2px 8px}
+  .tier-head .rank{background:var(--red);color:#fff;font-size:11px;font-weight:800;
+    border-radius:6px;padding:2px 7px}
+  .tier-head h2{font-size:16px;margin:0}
+  .tier-head .cnt{color:var(--sub);font-size:12.5px;margin-left:auto}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px;margin-bottom:10px}
+  .card.today{border-color:var(--red);border-width:1.5px}
+  .date-row{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub);font-weight:600}
+  .badge-today{background:var(--red);color:#fff;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:800}
+  .badge-tomorrow{background:var(--chip);color:var(--ink);border-radius:5px;padding:1px 6px;font-size:11px;font-weight:700}
+  .card h3{font-size:16.5px;line-height:1.35;margin:6px 0 7px;letter-spacing:-.01em}
+  .info{font-size:13.5px;color:var(--sub);display:grid;gap:2px}
+  .info b{color:var(--ink);font-weight:600}
+  .desc{margin-top:10px;font-size:13px;color:var(--sub);white-space:pre-line;
+    border-top:1px dashed var(--line);padding-top:10px}
+  .desc summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:13px;min-height:32px;display:flex;align-items:center}
+
+  .rsvp{display:flex;gap:8px;margin-top:12px}
+  .rsvp button{flex:1;border-radius:10px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+  .rsvp button .n{font-variant-numeric:tabular-nums}
+  .rsvp button.join{border-color:var(--red);color:var(--red)}
+  .rsvp button.join[aria-pressed="true"]{background:var(--red);color:#fff}
+  .rsvp button.no[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .rsvp button:disabled{cursor:default}
+  .rsvp button:disabled[aria-pressed="false"]{opacity:.45}
+  .src{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;
+    font-size:13px;font-weight:600;color:var(--red);text-decoration:none}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;
+    padding:26px 16px;text-align:center;color:var(--sub);font-size:13.5px}
+
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px;margin-top:20px;font-size:12.5px;color:var(--sub)}
+  .rule h2{font-size:13.5px;color:var(--ink);margin:0 0 6px}
+  .rule ol{margin:0;padding-left:18px}
+  .rule a{color:var(--red);font-weight:600;text-decoration:none}
+
+  /* 익명 댓글 */
+  .comments{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px;margin-top:12px}
+  .comments h2{font-size:15px;margin:0}
+  .comments h2 .cnt{color:var(--red);font-variant-numeric:tabular-nums}
+  .comments .guide{margin:4px 0 0;font-size:12.5px;color:var(--sub)}
+  .comment-list{margin-top:10px;display:grid;gap:0}
+  .comment{padding:9px 0;border-top:1px solid var(--line)}
+  .comment .who{font-size:12.5px;font-weight:700}
+  .comment .when{font-size:11.5px;color:var(--sub);margin-left:6px;font-weight:400}
+  .comment .text{margin:2px 0 0;font-size:13.5px;white-space:pre-line;word-break:break-word}
+  .comment-empty{padding:14px 0 4px;font-size:13px;color:var(--sub);text-align:center}
+  .comment-form{margin-top:12px;display:grid;gap:8px}
+  .comment-form input,.comment-form textarea{width:100%;border:1px solid var(--line);
+    background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;
+    font-size:14px;font-family:inherit}
+  .comment-form textarea{min-height:72px;resize:vertical}
+  .comment-form input::placeholder,.comment-form textarea::placeholder{color:var(--sub)}
+  .comment-form button{min-height:44px;border:0;border-radius:10px;background:var(--red);
+    color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+  .comment-form button:disabled{opacity:.55;cursor:default}
+  .comment-msg{font-size:12.5px;color:var(--red);min-height:0}
+  .comment-msg:empty{display:none}
+
+  .dm{margin-top:12px;background:var(--red-soft);border-radius:14px;padding:16px 14px;text-align:center}
+  .dm p{margin:0 0 10px;font-size:14px;font-weight:600}
+  .dm a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+    background:var(--red);color:#fff;border-radius:10px;padding:0 20px;
+    text-decoration:none;font-weight:800;font-size:14.5px}
+  footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="coupang" id="coupangBanner" href="https://daechiinsight.github.io/" target="_blank" rel="noopener">
+    <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <span class="bar">열일하는 방장을 위해 쿠팡 구매 부탁드려요 🛒<span class="go">추천템 보러가기 →</span></span>
+  </a>
+
+  <header>
+    <h1>국민의힘 집회<span class="only">만</span></h1>
+    <p class="subtitle">국민유니버스 앞으로 일정 <b>162개</b> 중 국민의힘 집회 <b>3개</b></p>
+    <div class="meta">
+      <span>마지막 갱신 <b>12월 11일 오전 7:40</b> (한국시간) · 1시간마다 갱신</span>
+      <span>조회수 <b id="viewCount">–</b></span>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters" aria-label="지역 필터">
+    <button type="button" data-region="전체" aria-pressed="true">전체</button>
+    <button type="button" data-region="서울" aria-pressed="false">서울</button>
+    <button type="button" data-region="경상" aria-pressed="false">경상</button>
+  </nav>
+  <input class="search" id="search" type="search" placeholder="집회 검색 (제목·장소·주최)" aria-label="집회 검색" />
+
+  <main id="list"></main>
+
+  <section class="rule">
+    <h2>고르는 기준</h2>
+    <ol>
+      <li>전국 모든 지역, <b>집회 형태만</b> — 토론회·세미나·기자회견·간담회·청문회·포럼·모임은 제외</li>
+      <li>1순위 당 주최 (주최란이 ‘국민의힘’)</li>
+      <li>2순위 시·도당 주최</li>
+      <li>3순위 국민의힘 국회의원 주최 (주최란에 의원 이름)</li>
+      <li>4순위 최고위원 주최</li>
+    </ol>
+    <p style="margin:8px 0 0">시민단체·기타 단체 주최는 빼요. 같은 순위 안에서는 시간순이에요.<br>
+    출처: <a href="https://kukmin.libertysocial.co.kr/events" target="_blank" rel="noopener">국민유니버스 일정</a> · 1시간마다 새로고침해요.</p>
+  </section>
+
+  <section class="comments" aria-label="익명 댓글">
+    <h2>익명 댓글 <span class="cnt" id="commentCount"></span></h2>
+    <p class="guide">로그인 없이 익명으로 남길 수 있어요. 집회 후기·현장 소식을 적어주세요.</p>
+    <div class="comment-list" id="commentList">
+      <p class="comment-empty">댓글 불러오는 중…</p>
+    </div>
+    <form class="comment-form" id="commentForm">
+      <input id="commentName" type="text" maxlength="20" placeholder="닉네임 (비우면 익명)" aria-label="닉네임" autocomplete="off" />
+      <textarea id="commentText" maxlength="300" placeholder="댓글을 입력하세요 (300자 이내)" aria-label="댓글 내용"></textarea>
+      <p class="comment-msg" id="commentMsg" role="status"></p>
+      <button type="submit" id="commentSubmit">익명으로 댓글 달기</button>
+    </form>
+  </section>
+
+  <section class="dm">
+    <p>당원 가입 시 추천인이 필요하면<br>Instagram <b>@daechiinsight</b> 로 DM 주세요</p>
+    <a href="https://ig.me/m/daechiinsight" target="_blank" rel="noopener">Instagram DM 보내기</a>
+  </section>
+
+  <footer>국민의힘 집회만 · 국민유니버스 일정 기준<br>made by 대치동 우파 교육카톡방 방장</footer>
+</div>
+
+<script>
+var RALLIES = [
+  { id:3244, tier:1, tierLabel:"당 주최", date:"2026-12-11", dateLabel:"12월 11일 (금)", dayTag:"오늘",
+    time:"13:30~17:00", region:"서울", place:"열린송현 녹지광장", organizer:"국민의힘",
+    title:"대법원장 탄핵규탄 사법독립 수호 범국민대회",
+    url:"https://kukmin.libertysocial.co.kr/events/3244",
+    desc:"[대법원장 탄핵 규탄 사법독립 수호 범국민대회 개최 안내]\n\n■ 일 시 : 2026. 12. 11.(금) 14:00 (※ 13:30까지 참석 완료)\n■ 장 소 : 열린송현 녹지광장(서울 종로구, 안국역 1번 출구 인근)\n\n당원동지 여러분! 국민의힘 서울특별시당입니다.\n\n더불어민주당이 재판취소 악법에 이어 대법원장 탄핵까지 강행하며 사법부의 독립과 헌법 질서를 뿌리째 흔들고 있습니다.\n\n이에 우리 국민의힘은 자유민주주의와 사법 정의를 수호하기 위한 『대법원장 탄핵 규탄 사법독립 수호 범국민대회』를 개최하오니, 당원동지 여러분께서 참석하시어 힘을 보태주시기 바랍니다. 함께해 주십시오!\n\n- 국민의힘 서울특별시당(위원장 조은희) -" },
+  { id:3214, tier:1, tierLabel:"당 주최", date:"2026-12-11", dateLabel:"12월 11일 (금)", dayTag:"오늘",
+    time:"14:00", region:"서울", place:"열린송현 녹지광장(안국역 1출)", organizer:"국민의힘",
+    title:"대법원장 졸속탄핵 및 사법정의 수호를 위한 규탄대회",
+    url:"https://kukmin.libertysocial.co.kr/events/3214",
+    desc:"- 1차: 대법원장 탄핵 결사 저지 규탄대회 / 2026년 12월 10일 14:30 / 국회 본관 로텐더홀\n- 2차: 대법원장 탄핵 결사 저지 도보투쟁 / 2026년 12월 10일 / 국회 ⇒ 광화문 (약 2시간 50분)\n- 3차: 대법원장 탄핵 결사 저지 기자회견 / 2026년 12월 10일 / 헌법재판소 정문 앞\n- 4차: 대법원장 탄핵 규탄 사법독립 수호 범국민대회 / 2026년 12월 11일 14:00 / 열린송현 녹지광장 (서울 종로구, 안국역 1번 출구 인근)" },
+  { id:3196, tier:1, tierLabel:"당 주최", date:"2026-12-12", dateLabel:"12월 12일 (토)", dayTag:"내일",
+    time:"15:00", region:"경상", place:"울산상공회의소 신사옥 1층 그랜드홀(울산 중구 약사동)", organizer:"국민의힘",
+    title:"2026 당원 연수 이재명 재판취소 규탄대회",
+    url:"https://kukmin.libertysocial.co.kr/events/3196",
+    desc:"- 일시: 2026년 12월 12일 오후 3시\n- 장소: 울산상공회의소 신사옥 1층 그랜드홀(울산 중구 약사동)\n- 주요 인물: 중앙위원회 의장 박성민 국회의원\n- 문의: 울산 중구 당협사무실 (052-222-0227)" }
+];
+
+/* 카운팅: 공개 카운터 API (조회수·참여·불참·클릭) */
+var NS = "daechi-ppp-rally2";
+function counter(name, action){
+  var u = "https://abacus.jasoncameron.dev/" + (action === "up" ? "hit" : "get")
+    + "/" + NS + "/" + name;
+  return fetch(u).then(function(r){ return r.json(); })
+    .then(function(j){ return (j && typeof j.value === "number") ? j.value : null; })
+    .catch(function(){ return null; });
+}
+function fmt(n){ return (n === null || n === undefined) ? "0" : n.toLocaleString("ko-KR"); }
+
+var votes = {};   /* 이 화면에서 누른 상태 (다시 누르면 취소) */
+var counts = {};  /* id -> {join, no} */
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function render(){
+  var region = document.querySelector('#filters button[aria-pressed="true"]').dataset.region;
+  var q = document.getElementById("search").value.trim();
+  var items = RALLIES.filter(function(r){
+    if (region !== "전체" && r.region !== region) return false;
+    if (q && (r.title + r.place + r.organizer + r.region).indexOf(q) === -1) return false;
+    return true;
+  });
+  var list = document.getElementById("list");
+  if (!items.length){
+    list.innerHTML = '<div class="empty">조건에 맞는 국민의힘 집회가 없어요.</div>';
+    return;
+  }
+  var html = "", lastTier = null;
+  items.forEach(function(r){
+    if (r.tier !== lastTier){
+      lastTier = r.tier;
+      var cnt = items.filter(function(x){ return x.tier === r.tier; }).length;
+      html += '<div class="tier-head"><span class="rank">' + r.tier + '순위</span><h2>'
+        + esc(r.tierLabel) + '</h2><span class="cnt">' + cnt + '개</span></div>';
+    }
+    var c = counts[r.id] || { join:null, no:null, view:null };
+    var v = votes[r.id] || null;
+    html += '<article class="card' + (r.dayTag === "오늘" ? " today" : "") + '">'
+      + '<div class="date-row"><span>' + esc(r.dateLabel) + ' · ' + esc(r.time) + '</span>'
+      + (r.dayTag === "오늘" ? '<span class="badge-today">오늘</span>'
+        : r.dayTag === "내일" ? '<span class="badge-tomorrow">내일</span>' : "")
+      + '</div>'
+      + '<h3>' + esc(r.title) + '</h3>'
+      + '<div class="info">'
+      + '<span><b>' + esc(r.region) + '</b> · ' + esc(r.place) + '</span>'
+      + '<span>주최 <b>' + esc(r.organizer) + '</b> · 조회수 <b>' + fmt(c.view) + '</b> · 참여 <b>' + fmt(c.join) + '</b>명</span>'
+      + '</div>'
+      + '<details class="desc"><summary>상세 안내 보기</summary>' + esc(r.desc) + '</details>'
+      + '<div class="rsvp">'
+      + '<button type="button" class="join" data-vote="join" data-id="' + r.id + '" aria-pressed="' + (v === "join") + '"' + (v ? " disabled" : "") + '>참여합니다 <span class="n">' + fmt(c.join) + '</span></button>'
+      + '<button type="button" class="no" data-vote="no" data-id="' + r.id + '" aria-pressed="' + (v === "no") + '"' + (v ? " disabled" : "") + '>불참합니다 <span class="n">' + fmt(c.no) + '</span></button>'
+      + '</div>'
+      + '<a class="src" href="' + r.url + '" target="_blank" rel="noopener" data-click="original-' + r.id + '">국민유니버스에서 보기 →</a>'
+      + '</article>';
+  });
+  list.innerHTML = html;
+}
+
+document.getElementById("filters").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  this.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+  render();
+});
+document.getElementById("search").addEventListener("input", render);
+
+document.getElementById("list").addEventListener("click", function(e){
+  var link = e.target.closest("[data-click]");
+  if (link) counter("click-" + link.dataset.click, "up");
+  var b = e.target.closest("[data-vote]"); if (!b) return;
+  var id = b.dataset.id, kind = b.dataset.vote;
+  if (votes[id]) return;        /* 한 번 선택하면 고정 (중복 카운팅 방지) */
+  votes[id] = kind;
+  if (counts[id][kind] === null) counts[id][kind] = 0;
+  counts[id][kind] += 1;
+  render();
+  counter(kind + "-" + id, "up").then(function(n){
+    if (n !== null){ counts[id][kind] = n; render(); }
+  });
+});
+
+document.getElementById("coupangBanner").addEventListener("click", function(){
+  counter("click-coupang", "up");
+});
+
+/* 조회수 +1 하고 표시, 참여/불참 숫자 불러오기 */
+counter("views", "up").then(function(n){
+  document.getElementById("viewCount").textContent = fmt(n);
+});
+RALLIES.forEach(function(r){
+  counts[r.id] = { join:null, no:null, view:null };
+  counter("view-" + r.id, "up").then(function(n){ counts[r.id].view = n; render(); });
+  counter("join-" + r.id).then(function(n){ counts[r.id].join = n; render(); });
+  counter("no-" + r.id).then(function(n){ counts[r.id].no = n; render(); });
+});
+render();
+
+/* 익명 댓글: 공개 저장소 (로그인·개인정보 수집 없음) */
+var COMMENT_URL = "https://api.restful-api.dev/objects/ff808181a2289a8e01a26221ecbe0063";
+var commentItems = null; /* null = 아직 못 불러옴 */
+
+function commentWhen(ts){
+  var d = new Date(ts);
+  if (isNaN(d)) return "";
+  return d.toLocaleString("ko-KR", { timeZone:"Asia/Seoul", month:"long", day:"numeric",
+    hour:"numeric", minute:"2-digit" });
+}
+function renderComments(){
+  var box = document.getElementById("commentList");
+  var cnt = document.getElementById("commentCount");
+  if (commentItems === null){
+    cnt.textContent = "";
+    box.innerHTML = '<p class="comment-empty">댓글을 불러오지 못했어요. 잠시 후 새로고침해주세요.</p>';
+    return;
+  }
+  cnt.textContent = commentItems.length ? commentItems.length + "개" : "";
+  if (!commentItems.length){
+    box.innerHTML = '<p class="comment-empty">아직 댓글이 없어요. 첫 댓글을 남겨주세요.</p>';
+    return;
+  }
+  box.innerHTML = commentItems.slice().reverse().map(function(c){
+    return '<div class="comment"><span class="who">' + esc(c.name || "익명") + '</span>'
+      + '<span class="when">' + esc(commentWhen(c.ts)) + '</span>'
+      + '<p class="text">' + esc(c.text || "") + '</p></div>';
+  }).join("");
+}
+function fetchComments(){
+  return fetch(COMMENT_URL).then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function(j){
+    var arr = (j && j.data && Array.isArray(j.data.comments)) ? j.data.comments : [];
+    return arr.filter(function(c){ return c && typeof c.text === "string" && c.text; });
+  });
+}
+fetchComments().then(function(arr){
+  commentItems = arr; renderComments();
+}).catch(function(){ renderComments(); });
+
+var lastPostedAt = 0;
+document.getElementById("commentForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var nameEl = document.getElementById("commentName");
+  var textEl = document.getElementById("commentText");
+  var msgEl = document.getElementById("commentMsg");
+  var btn = document.getElementById("commentSubmit");
+  var text = textEl.value.trim();
+  if (!text){ msgEl.textContent = "댓글 내용을 입력해주세요."; textEl.focus(); return; }
+  if (Date.now() - lastPostedAt < 10000){
+    msgEl.textContent = "잠시 후 다시 달아주세요."; return;
+  }
+  msgEl.textContent = "";
+  btn.disabled = true; btn.textContent = "달고 있어요…";
+  /* 최신 목록을 다시 읽어 덧붙인 뒤 저장 (다른 사람 댓글 덮어쓰기 최소화) */
+  fetchComments().then(function(arr){
+    arr.push({ name: nameEl.value.trim().slice(0, 20) || "익명",
+               text: text.slice(0, 300), ts: Date.now() });
+    if (arr.length > 200) arr = arr.slice(arr.length - 200);
+    return fetch(COMMENT_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "daechi-ppp-comments", data: { comments: arr } })
+    }).then(function(r){
+      if (!r.ok) throw new Error(r.status);
+      commentItems = arr;
+    });
+  }).then(function(){
+    lastPostedAt = Date.now();
+    textEl.value = "";
+    renderComments();
+    counter("click-comment", "up");
+  }).catch(function(){
+    msgEl.textContent = "댓글을 달지 못했어요. 잠시 후 다시 시도해주세요.";
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "익명으로 댓글 달기";
+  });
+});
+
+</script>
+</body>
+</html>
