@@ -360,10 +360,11 @@
     height:32px;
   }
 
-  /* 내가 만든 페이지(설명회·지도·뉴스) 카드: 딥 버건디 한 점으로 시선을 모으는 대표 카드 3장 */
+  /* 내가 만든 페이지(설명회·지도·뉴스·필독서) 카드: 딥 버건디 한 점으로 시선을 모으는 대표 카드 */
   .card--seminar,
   .card--map,
-  .card--news{
+  .card--news,
+  .card--books{
     background:linear-gradient(102deg, #FFFFFF 0%, #FFFCF9 52%, #FBF3EF 100%);
     border-color:rgba(143,29,36,.22);
     box-shadow:0 1px 2px rgba(122,22,29,.04), 0 16px 30px -24px rgba(122,22,29,.42);
@@ -371,7 +372,8 @@
 
   .card--seminar::before,
   .card--map::before,
-  .card--news::before{
+  .card--news::before,
+  .card--books::before{
     content:"";
     position:absolute;
     left:0;
@@ -386,20 +388,24 @@
   .card--map:hover,
   .card--map:focus-visible,
   .card--news:hover,
-  .card--news:focus-visible{
+  .card--news:focus-visible,
+  .card--books:hover,
+  .card--books:focus-visible{
     border-color:rgba(143,29,36,.40);
     box-shadow:0 2px 4px rgba(122,22,29,.06), 0 20px 34px -22px rgba(122,22,29,.45);
   }
 
   .card--seminar::after,
   .card--map::after,
-  .card--news::after{
+  .card--news::after,
+  .card--books::after{
     background:linear-gradient(105deg, rgba(143,29,36,.07), rgba(143,29,36,0) 55%);
   }
 
   .card--seminar .tile,
   .card--map .tile,
-  .card--news .tile{
+  .card--news .tile,
+  .card--books .tile{
     background:linear-gradient(158deg,#9A222B 0%,var(--crimson-deep) 100%);
     border-color:rgba(107,17,23,.35);
     color:#FBF4EA;
@@ -415,13 +421,15 @@
 
   .card--seminar .card-title,
   .card--map .card-title,
-  .card--news .card-title{
+  .card--news .card-title,
+  .card--books .card-title{
     color:var(--crimson-deep);
   }
 
   .card--seminar .card-sub,
   .card--map .card-sub,
-  .card--news .card-sub{
+  .card--news .card-sub,
+  .card--books .card-sub{
     color:#7B6A63;
     white-space:normal;
     overflow:visible;
@@ -1012,6 +1020,19 @@
       <span class="card-body">
         <span class="card-title">오늘의 입시뉴스</span>
         <span class="card-sub">관심 기사 고르면 맞춤 입시뉴스 5선 추천</span>
+      </span>
+      <span class="arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7"></path><path d="M9 7h8v8"></path>
+        </svg>
+      </span>
+    </a>
+
+    <a class="card card--books" href="https://daechiinsight.github.io/books/" target="_blank" rel="noopener noreferrer">
+      <span class="tile tile--flag" aria-hidden="true">📚</span>
+      <span class="card-body">
+        <span class="card-title">필독서 허브 633권</span>
+        <span class="card-sub">초·중·고·서울대·미국대학·기파랑 · 읽은 책 체크</span>
       </span>
       <span class="arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -3078,6 +3099,7 @@
     ['a.card--seminar', 'daechi_home_v1_card_seminar'],
     ['a.card--map', 'daechi_home_v1_card_map'],
     ['a.card--news', 'daechi_home_v1_card_news'],
+    ['a.card--books', 'daechi_home_v1_card_books'],
   ];
   document.addEventListener("click", function (ev) {
     var el = ev.target;
