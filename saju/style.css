@@ -164,11 +164,11 @@ input[type=date].inp, input[type=time].inp{line-height:1.2}
 .tile .th{font-family:var(--sans); font-size:28px; line-height:1.05; font-weight:800}
 .tile .tk{font-size:12px; font-weight:700; line-height:1.2; opacity:.95}
 .tile.unknown{background:var(--card-2); color:var(--ink-3); border:1px dashed var(--line-strong); cursor:default}
-.tile .yy{position:absolute; top:3px; right:4px; font-size:11px; font-weight:700; opacity:.85}
+.tile .yy{position:absolute; top:3px; right:4px; font-size:12px; font-weight:700; opacity:.85}
 @media (max-width:359px){ .tile .th{font-size:24px} .ptable{grid-template-columns:40px repeat(4, minmax(0,1fr)); gap:4px} .ptable .rowlab{font-size:11.5px} .tile .tk{font-size:11px} }
 .jj-cell{display:flex; flex-wrap:wrap; gap:1px; justify-content:center; font-size:12.5px; font-weight:700; line-height:1.25}
 .jj-char{padding:0 1px}
-.jj-char small{font-size:10.5px; font-weight:600; opacity:.8; margin-left:1px}
+.jj-char small{font-size:11.5px; font-weight:600; opacity:.8; margin-left:1px}
 .pillar-note{font-size:13px; color:var(--ink-2); margin:8px 0 0; line-height:1.6}
 
 /* ── 작용 칩 */
@@ -232,7 +232,7 @@ input[type=date].inp, input[type=time].inp{line-height:1.2}
 .strength-idx{font-size:13.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; font-weight:700}
 .gauge{position:relative; height:12px; margin:12px 0 6px; border-radius:99px; background:linear-gradient(90deg, var(--el-water) 0%, var(--el-metal) 25%, var(--el-wood) 50%, var(--el-earth) 75%, var(--el-fire) 100%); opacity:.9}
 .gauge .marker{position:absolute; top:-5px; width:4px; height:22px; border-radius:3px; background:var(--ink); transform:translateX(-50%); box-shadow:0 0 0 2px var(--card)}
-.gauge-labels{display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.gauge-labels{display:flex; justify-content:space-between; font-size:12px; color:var(--ink-2); font-variant-numeric:tabular-nums}
 .strength-desc{font-size:15.5px; line-height:1.72; margin:8px 0 0; color:var(--ink)}
 
 /* ── 대운·세운·월운 */
@@ -246,15 +246,15 @@ input[type=date].inp, input[type=time].inp{line-height:1.2}
 .ytile .ss{font-size:12.5px; font-weight:800; color:var(--ink-2); line-height:1.2; white-space:nowrap}
 .ytile .mtile{width:100%; border-radius:8px; background:var(--el-bg); color:var(--el-ink); padding:4px 1px; display:flex; flex-direction:column; align-items:center; line-height:1.1}
 .ytile .mtile .mh{font-size:22px; font-weight:800}
-.ytile .mtile .mk{font-size:11.5px; font-weight:800}
+.ytile .mtile .mk{font-size:12px; font-weight:800}
 .ytile .bot{font-size:12.5px; font-weight:800; color:var(--ink-2); line-height:1.2; white-space:nowrap}
-.ytile .un{font-size:12px; color:var(--ink-2); font-weight:600}
+.ytile .un{font-size:12.5px; color:var(--ink-2); font-weight:600}
 .ytile .tagdot{position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; background:var(--mid)}
 .ytile .tagdot.t-능동{background:var(--pos)}
 .ytile .tagdot.t-방어{background:var(--neg)}
 .ytile[aria-pressed="true"]{outline:2px solid var(--gold); outline-offset:-1px; background:var(--card)}
 .ytile.cur::before{content:"지금"; position:absolute; top:-7px; left:50%; transform:translateX(-50%); font-size:10.5px; font-weight:800; background:var(--ink); color:var(--card); border-radius:99px; padding:0 5px; line-height:15px}
-.ytile .sc{font-size:12px; font-weight:800}
+.ytile .sc{font-size:12.5px; font-weight:800}
 .sc.pos{color:var(--pos)} .sc.neg{color:var(--neg)} .sc.mid{color:var(--mid)}
 .luck-block{margin-top:12px}
 .luck-block > h3{font-size:17px; font-weight:800; margin-bottom:2px; line-height:1.4}
@@ -370,12 +370,12 @@ input[type=date].inp, input[type=time].inp{line-height:1.2}
 .cal-cell .cd{font-size:13.5px; font-weight:800; line-height:1.2; font-variant-numeric:tabular-nums}
 .cal-cell.sun .cd{color:var(--neg)} .cal-cell.sat .cd{color:var(--el-water)}
 .cal-cell .cg{font-size:13.5px; font-weight:800; line-height:1.2; letter-spacing:-.03em}
-.cal-cell .ch{font-size:11.5px; color:var(--ink-2); line-height:1.15}
-.cal-cell .cl{font-size:11px; color:var(--ink-2); line-height:1.2; font-variant-numeric:tabular-nums}
-.cal-cell .ct{font-size:10.5px; font-weight:800; color:var(--seal); line-height:1.15; margin-top:1px}
+.cal-cell .ch{font-size:12px; color:var(--ink-2); line-height:1.15}
+.cal-cell .cl{font-size:12px; color:var(--ink-2); line-height:1.2; font-variant-numeric:tabular-nums}
+.cal-cell .ct{font-size:11.5px; font-weight:800; color:var(--seal); line-height:1.15; margin-top:1px}
 .cal-cell[aria-pressed="true"]{outline:2px solid var(--gold); outline-offset:-1px; background:var(--card)}
 .cal-cell.today::before{content:""; position:absolute; top:3px; left:4px; width:5px; height:5px; border-radius:50%; background:var(--jade)}
-@media (max-width:359px){ .cal-cell{min-height:72px; padding:2px 1px} .cal-cell .cg{font-size:12px} .cal-cell .cl{font-size:10.5px} .cal-grid,.cal-dow{gap:3px} }
+@media (max-width:359px){ .cal-cell{min-height:72px; padding:2px 1px} .cal-cell .cg{font-size:12px} .cal-cell .cl{font-size:11px} .cal-grid,.cal-dow{gap:3px} }
 .cal-detail{margin-top:10px; border:1px dashed var(--line-strong); border-radius:11px; padding:10px 12px; background:var(--card-2); font-size:14px; line-height:1.7; min-height:52px}
 .cal-detail b{font-size:15px; font-weight:800}
 .cal-detail .rels{display:flex; flex-wrap:wrap; gap:5px; margin-top:5px}
