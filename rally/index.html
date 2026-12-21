@@ -124,6 +124,25 @@
  footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--sub)}
 
 </style>
+<style id="sitenav-unified">/* sitenav-unified-1221 — 공개 사이트 8종 상단 탭 9개 통일 */
+/* 내부 탭(책 학년 탭 등)은 기존처럼 한 줄 가로 스크롤 유지 */
+.tabs,.web-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px!important}
+.tabs::-webkit-scrollbar,.web-tabs::-webkit-scrollbar{display:none}
+.tabs .tab,.web-tabs .tab{flex:0 0 auto!important;white-space:nowrap!important;font-size:11.5px!important;padding:6px 8px!important;gap:3px!important;min-height:36px}
+/* 상단 사이트 탭 막대 */
+.sitenav{display:flex!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:2px!important;margin:10px 0 10px!important;padding:4px!important;background:#fff!important;border:1px solid #e5e7eb!important;border-radius:999px!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky!important;top:6px;z-index:45;box-shadow:0 6px 18px -14px rgba(0,0,0,.35);max-width:100%!important;min-width:0!important;width:auto!important;float:none!important}
+.sitenav::-webkit-scrollbar{display:none}
+.sitenav .site-tab{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:36px!important;height:auto!important;min-width:0!important;width:auto!important;max-width:none!important;padding:6px 9px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#4b5563!important;text-decoration:none!important;white-space:nowrap!important;font-family:inherit!important;font-size:11.5px!important;font-weight:800!important;line-height:1!important;letter-spacing:-.03em!important;box-shadow:none!important;clip-path:none!important;appearance:none!important}
+.sitenav .site-tab .ti{font-size:12px!important;line-height:1!important}
+.sitenav .site-tab.active,.sitenav .site-tab[aria-current="page"]{background:#b91c1c!important;color:#fff!important;box-shadow:0 1px 4px rgba(185,28,28,.28)!important}
+.sitenav .site-tab:not(.active):active{background:rgba(185,28,28,.08)!important;color:#b91c1c!important}
+.sitenav .site-tab:focus-visible{outline:2px solid #b91c1c;outline-offset:2px}
+@media (prefers-color-scheme: dark){
+  .sitenav{background:#1c1e21!important;border-color:#2c2f33!important}
+  .sitenav .site-tab{color:#c9ced6!important}
+  .sitenav .site-tab.active,.sitenav .site-tab[aria-current="page"]{background:#dc2626!important;color:#fff!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -132,6 +151,18 @@
 <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <span class="bar">열일하는 방장을 위해 쿠팡 구매 부탁드려요 🛒<span class="go">추천템 보러가기 →</span></span>
 </a>
+
+<nav class="sitenav" aria-label="대치동 학원 연구소 바로가기">
+      <a class="site-tab" href="/seminar/"><span class="ti">📅</span> 설명회</a>
+      <a class="site-tab" href="/map/"><span class="ti">🗺️</span> 지도</a>
+      <a class="site-tab" href="/special/"><span class="ti">❄️</span> 특강</a>
+      <a class="site-tab" href="/news/"><span class="ti">📰</span> 뉴스</a>
+      <a class="site-tab" href="/books/"><span class="ti">📚</span> 필독서</a>
+      <a class="site-tab" href="/outing/"><span class="ti">🏛️</span> 나들이</a>
+      <a class="site-tab active" aria-current="page" href="/rally/"><span class="ti">📢</span> 집회</a>
+      <a class="site-tab" href="/saju/"><span class="ti">🔮</span> 사주</a>
+      <a class="site-tab" href="https://m.blog.naver.com/electricallly" target="_blank" rel="noopener"><span class="ti">✍️</span> 블로그</a>
+    </nav>
 
 <header>
 <h1><span aria-hidden="true">🇰🇷</span> 국민의힘 집회<span class="only">만</span></h1>
@@ -391,5 +422,6 @@ document.getElementById("commentForm").addEventListener("submit", function(e){
 });
 
 </script>
+<script>/* sitenav-unified-1221 */(function(){function go(){var a=document.querySelector('.sitenav .site-tab.active');if(a&&a.parentElement){var c=a.parentElement;c.scrollLeft=Math.max(0,a.offsetLeft-(c.clientWidth-a.offsetWidth)/2);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();window.addEventListener('load',go);})();</script>
 </body>
 </html>
