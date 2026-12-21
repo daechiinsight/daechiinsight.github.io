@@ -174,9 +174,10 @@
 </header>
 
 <nav class="filters" id="filters" aria-label="지역 필터">
-<button type="button" data-region="전체" aria-pressed="true"> 전체</button>
-<button type="button" data-region="경기" aria-pressed="false"> 경기</button>
-<button type="button" data-region="충북" aria-pressed="false"> 충북</button>
+<button type="button" data-region="전체" aria-pressed="true">전체 3</button>
+<button type="button" data-region="서울" aria-pressed="false">서울 0</button>
+<button type="button" data-region="경기" aria-pressed="false">경기 2</button>
+<button type="button" data-region="충북" aria-pressed="false">충북 1</button>
 </nav>
 <input class="search" id="search" type="search" placeholder="집회 검색 (제목·장소·주최)" aria-label="집회 검색" />
 
@@ -253,6 +254,28 @@ var counts = {}; /* id -> {join, no} */
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
+/* 지역 탭: 서울은 집회가 없어도 항상 표시하고, 나머지는 현재 집회 지역만 정해진 순서로 표시 */
+var REGION_ORDER = ["서울","경기","인천","강원","충북","충남","대전","세종","전북","전남","광주","경북","경남","대구","부산","울산","제주","기타"];
+function buildFilters(){
+ var current = document.querySelector('#filters button[aria-pressed="true"]');
+ var selected = current ? current.dataset.region : "전체";
+ var countsByRegion = {};
+ RALLIES.forEach(function(r){ countsByRegion[r.region] = (countsByRegion[r.region] || 0) + 1; });
+ var regions = REGION_ORDER.filter(function(region){
+ return region === "서울" || countsByRegion[region];
+ });
+ Object.keys(countsByRegion).forEach(function(region){
+ if (regions.indexOf(region) === -1) regions.push(region);
+ });
+ if (selected !== "전체" && regions.indexOf(selected) === -1) selected = "전체";
+ var html = '<button type="button" data-region="전체" aria-pressed="' + (selected === "전체") + '">전체 ' + RALLIES.length + '</button>';
+ regions.forEach(function(region){
+ html += '<button type="button" data-region="' + esc(region) + '" aria-pressed="' + (selected === region) + '">'
+ + esc(region) + ' ' + (countsByRegion[region] || 0) + '</button>';
+ });
+ document.getElementById("filters").innerHTML = html;
+}
+
 function render(){
  var region = document.querySelector('#filters button[aria-pressed="true"]').dataset.region;
  var q = document.getElementById("search").value.trim();
@@ -263,7 +286,12 @@ function render(){
  });
  var list = document.getElementById("list");
  if (!items.length){
- list.innerHTML = '<div class="empty"> 조건에 맞는 국민의힘 집회가 없어요.</div>';
+ var emptyText = q
+ ? "검색 조건에 맞는 국민의힘 집회가 없어요."
+ : (region === "전체"
+ ? "현재 예정된 국민의힘 집회가 없어요."
+ : "현재 " + region + "에서 열리는 국민의힘 집회가 없어요.");
+ list.innerHTML = '<div class="empty">' + esc(emptyText) + '</div>';
  return;
  }
  var html ="", lastTier = null;
@@ -333,6 +361,7 @@ RALLIES.forEach(function(r){
  counter("join-" + r.id).then(function(n){ counts[r.id].join = n; render(); });
  counter("no-" + r.id).then(function(n){ counts[r.id].no = n; render(); });
 });
+buildFilters();
 render();
 
 /* 익명 댓글: 공개 저장소 (로그인·개인정보 수집 없음) */
