@@ -29,6 +29,32 @@
   const PILLAR_ORDER = ["year", "month", "day", "hour"];
   const DAY_MS = 86400000;
 
+  // 태어난 도시별 지역시 보정표 — 표준시(동경 135도)와 도시 경도의 차이(분). offset_min = 시계에서 빼는 분.
+  // 시태양시(진태양시)를 켜면 날짜별 균시차를 이 값에 합산한다.
+  const CITY_TABLE = [
+    { code: "seoul", name: "서울특별시", short: "서울", offset_min: 32 },
+    { code: "incheon", name: "인천광역시", short: "인천", offset_min: 33 },
+    { code: "suwon", name: "수원·경기 남부", short: "수원·경기", offset_min: 32 },
+    { code: "daejeon", name: "대전·세종", short: "대전·세종", offset_min: 30 },
+    { code: "cheongju", name: "청주", short: "청주", offset_min: 30 },
+    { code: "chuncheon", name: "춘천", short: "춘천", offset_min: 29 },
+    { code: "daegu", name: "대구", short: "대구", offset_min: 26 },
+    { code: "busan", name: "부산", short: "부산", offset_min: 24 },
+    { code: "gangneung", name: "강릉", short: "강릉", offset_min: 24 },
+    { code: "ulsan", name: "울산", short: "울산", offset_min: 23 },
+    { code: "gwangju", name: "광주", short: "광주", offset_min: 32 },
+    { code: "jeonju", name: "전주", short: "전주", offset_min: 31 },
+    { code: "jeju", name: "제주", short: "제주", offset_min: 34 },
+    { code: "none", name: "표준시 그대로", short: "표준시", offset_min: 0 },
+  ];
+  const CITY_BY_CODE = {}; CITY_TABLE.forEach((c) => { CITY_BY_CODE[c.code] = c; });
+  const DEFAULT_CITY = "seoul";
+  function cityLabel(c) {
+    if (c.code === "none") return `${c.name} (보정 없음, 0분)`;
+    if (c.code === DEFAULT_CITY) return `${c.name} (기본, -${c.offset_min}분)`;
+    return `${c.name} (-${c.offset_min}분)`;
+  }
+
   // ── 유틸
   function mod(a, n) { return ((a % n) + n) % n; }
   function elemCycle(e, step) { return ELEMENTS[(ELEMENTS.indexOf(e) + step) % 5]; }
@@ -130,13 +156,19 @@
     const hh = Math.floor(minutes / 60), mi = minutes % 60;
     return { t: Date.UTC(y, m - 1, d, hh, mi), y, m, d, minutes };
   }
-  function computePillars(dateStr, minutes) {
+  // dateStr/minutes: 도시·시태양시 보정을 마친 지역시 — 일주(자정 경계)·시주에 사용
+  // absDateStr/absMinutes: 실제 표준시(KST) 출생 시각 — 연주·월주(절기 경계)·대운에 사용 (생략 시 지역시와 같음)
+  // yajasi=true: 야자시/조자시 분리(자정에 일주 전환, 23시대는 전날 일주 + 다음 날 일간 기준 자시)
+  // yajasi=false: 전통 자시(23:00부터 다음 날 일주로 전환)
+  function computePillars(dateStr, minutes, absDateStr, absMinutes, yajasi) {
+    if (yajasi === undefined || yajasi === null) yajasi = true;
     const P = kstParts(dateStr, minutes);
-    const birthT = P.t;
-    const terms = termsWindow(P.y);
-    const yTerms = termsOfYear(P.y);
+    const A = (absDateStr != null) ? kstParts(absDateStr, absMinutes) : P;
+    const birthT = A.t;
+    const terms = termsWindow(A.y);
+    const yTerms = termsOfYear(A.y);
     const ipchun = yTerms.find((x) => x.name === "입춘");
-    const sajuYear = birthT >= ipchun.t ? P.y : P.y - 1;
+    const sajuYear = birthT >= ipchun.t ? A.y : A.y - 1;
     const yearIdx = mod(sajuYear - 4, 60);
     const yearGan = yearIdx % 10, yearZhi = yearIdx % 12;
     const prevList = terms.filter((x) => x.t <= birthT);
@@ -147,16 +179,26 @@
     const monthForm = ((yearGan % 5) * 2 + 2) % 10;
     const monthGan = mod(monthForm + mod(monthZhi - 2, 12), 10);
     const monthIdx = ganzhiIndex(monthGan, monthZhi);
-    const dayIdx = mod(jdn(P.y, P.m, P.d) + 49, 60);
-    const dayGan = dayIdx % 10, dayZhi = dayIdx % 12;
+    const calDayIdx = mod(jdn(P.y, P.m, P.d) + 49, 60);
+    let dayIdx = calDayIdx;
     let hour = null;
     if (minutes != null) {
       const h = Math.floor(minutes / 60);
       const hourZhi = mod(Math.floor((h + 1) / 2), 12);
-      const hourGan = (dayGan * 2 + hourZhi) % 10;
+      let hourGan;
+      if (h === 23) {
+        // 자시(子時)의 시주 천간은 자시가 속한 날(다음 날) 일간으로 정한다(오자둔·시두법).
+        const zishiRefGan = (calDayIdx + 1) % 10;
+        if (!yajasi) dayIdx = (calDayIdx + 1) % 60;  // 전통 자시: 23:00부터 다음 날 일주
+        hourGan = (zishiRefGan * 2 + hourZhi) % 10;
+      } else {
+        // 조자시(00:00~00:59)를 포함한 나머지 시각은 그날 일간 기준
+        hourGan = ((calDayIdx % 10) * 2 + hourZhi) % 10;
+      }
       hour = { idx: ganzhiIndex(hourGan, hourZhi), gan: hourGan, zhi: hourZhi };
     }
-    return { y: P.y, m: P.m, d: P.d, minutes, birthT, sajuYear,
+    const dayGan = dayIdx % 10, dayZhi = dayIdx % 12;
+    return { y: A.y, m: A.m, d: A.d, minutes, birthT, sajuYear,
       year: { idx: yearIdx, gan: yearGan, zhi: yearZhi }, month: { idx: monthIdx, gan: monthGan, zhi: monthZhi },
       day: { idx: dayIdx, gan: dayGan, zhi: dayZhi }, hour, prevTerm, nextTerm, ipchun };
   }
@@ -611,36 +653,62 @@
       if (hh < 0 || hh > 23 || mi < 0 || mi > 59) return { error: "태어난 시간을 정확히 입력해 주세요 (예: 08:30)." };
       minutes = hh * 60 + mi;
     }
-    const taiyangshi = { applied: false, offset_min: 0, eot_min: 0, corrected_time: null, note: "" };
+    const cityRaw = String(p.city || DEFAULT_CITY);
+    const city = CITY_BY_CODE[cityRaw] || CITY_BY_CODE[DEFAULT_CITY];
+    const taiyangshiOn = !!p.taiyangshi;
+    const yajasi = (p.yajasi === undefined || p.yajasi === null) ? true : !!p.yajasi;
+    const regionMin = city.offset_min;
+    let taiyangshi = { applied: false, city: city.code, city_name: city.name, city_short: city.short,
+      region_min: regionMin, eot_applied: taiyangshiOn, eot_min: 0, offset_min: 0, corrected_time: null,
+      date_changed: false, yajasi, day_boundary: yajasi ? "midnight" : "23h", note: "" };
     const inputSolar = { y: solarY, m: solarM, d: solarD };
+    const inputMinutes = minutes;
     const inputTimeText = timeUnknown ? "시간 모름" : `${pad2(Math.floor(minutes / 60))}:${pad2(minutes % 60)}`;
-    if (!!p.taiyangshi && minutes != null) {
+    if (minutes != null) {
+      // 지역시 보정(도시 경도차) + 시태양시(진태양시)를 켜면 날짜별 균시차를 합산
       const n = Math.floor((Date.UTC(solarY, solarM - 1, solarD) - Date.UTC(solarY, 0, 1)) / DAY_MS) + 1;
       const b = 2 * Math.PI * (n - 81) / 364.0;
-      const eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
-      const offset = 32.0 - eot;
-      const t = Date.UTC(solarY, solarM - 1, solarD, Math.floor(minutes / 60), minutes % 60) - Math.round(offset) * 60000;
+      const eot = taiyangshiOn ? (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)) : 0;
+      const offsetExact = regionMin - eot;
+      const offsetMin = Math.floor(offsetExact + 0.5);
+      const t = Date.UTC(solarY, solarM - 1, solarD, Math.floor(minutes / 60), minutes % 60) - offsetMin * 60000;
       const dt = new Date(t);
-      solarY = dt.getUTCFullYear(); solarM = dt.getUTCMonth() + 1; solarD = dt.getUTCDate();
+      const corrY = dt.getUTCFullYear(), corrM = dt.getUTCMonth() + 1, corrD = dt.getUTCDate();
+      const dateChanged = (corrY !== solarY || corrM !== solarM || corrD !== solarD);
+      solarY = corrY; solarM = corrM; solarD = corrD;
       minutes = dt.getUTCHours() * 60 + dt.getUTCMinutes();
-      taiyangshi.applied = true; taiyangshi.offset_min = Math.round(offset * 10) / 10; taiyangshi.eot_min = Math.round(eot * 10) / 10;
-      taiyangshi.corrected_time = `${solarY}-${pad2(solarM)}-${pad2(solarD)} ${pad2(Math.floor(minutes / 60))}:${pad2(minutes % 60)}`;
-      taiyangshi.note = `지역 -32분, 균시차 ${eot >= 0 ? "+" : ""}${Math.round(eot)}분 (합계 ${-Math.round(offset)}분)`;
+      const eotInt = Math.floor(eot + 0.5);
+      const eotTxt = (eotInt >= 0 ? "+" : "") + eotInt;
+      const sumTxt = ((-offsetMin) >= 0 ? "+" : "") + (-offsetMin);
+      let note;
+      if (regionMin > 0 && taiyangshiOn) note = `${city.name} -${regionMin}분, 균시차 ${eotTxt}분 · 합계 ${sumTxt}분`;
+      else if (regionMin > 0) note = `${city.name} -${regionMin}분 (지역시 보정)`;
+      else if (taiyangshiOn) note = `표준시 그대로, 균시차 ${eotTxt}분 · 합계 ${sumTxt}분`;
+      else note = "표준시 그대로 (보정 없음)";
+      taiyangshi = { applied: offsetMin !== 0, city: city.code, city_name: city.name, city_short: city.short,
+        region_min: regionMin, eot_applied: taiyangshiOn,
+        eot_min: taiyangshiOn ? Math.floor(eot * 10 + 0.5) / 10 : 0,
+        offset_min: offsetMin,
+        corrected_time: `${solarY}-${pad2(solarM)}-${pad2(solarD)} ${pad2(Math.floor(minutes / 60))}:${pad2(minutes % 60)}`,
+        date_changed: dateChanged, yajasi, day_boundary: yajasi ? "midnight" : "23h", note };
+    } else {
+      taiyangshi.note = "시간 모름 — 보정 미적용";
     }
     let gender = p.gender || "female";
     if (gender !== "male" && gender !== "female") gender = "female";
     const memo = String(p.memo || "").trim().slice(0, 180);
     const todayStr = /^\d{4}-\d{2}-\d{2}$/.test(p.today || "") ? p.today : new Date().toISOString().slice(0, 10);
-    return { solar: `${solarY}-${pad2(solarM)}-${pad2(solarD)}`, inputSolar, lunarText, timeUnknown, minutes,
+    return { solar: `${solarY}-${pad2(solarM)}-${pad2(solarD)}`, inputSolar, inputMinutes, lunarText, timeUnknown, minutes,
       timeText: timeUnknown ? "시간 모름" : `${pad2(Math.floor(minutes / 60))}:${pad2(minutes % 60)}`,
-      inputTimeText,
+      inputTimeText, yajasi,
       gender, genderText: gender === "male" ? "남성" : "여성", memo, today: todayStr, taiyangshi };
   }
 
   function analyze(p) {
     const inp = resolveInput(p);
     if (inp.error) return { ok: false, error: inp.error };
-    const cp = computePillars(inp.solar, inp.minutes);
+    const cp = computePillars(inp.solar, inp.minutes,
+      `${inp.inputSolar.y}-${pad2(inp.inputSolar.m)}-${pad2(inp.inputSolar.d)}`, inp.inputMinutes, inp.yajasi);
     const chart = buildChart(cp);
     const yong = computeYongsin(chart);
     const luck = computeLuck(cp, chart, yong, inp.gender, inp.today);
@@ -663,7 +731,8 @@
 
   // (내보내기는 파일 끝에서)
   let _exports = { analyze, computePillars, buildChart, computeYongsin, computeLuck, makeSeun, monthlyLuck,
-    lunarToSolar, solarToLunar, interactionHelpers: { branchPairRels, stemPairRels, groupRels } };
+    lunarToSolar, solarToLunar, interactionHelpers: { branchPairRels, stemPairRels, groupRels },
+    CITIES: CITY_TABLE, cityLabel, DEFAULT_CITY };
   global.__SAJU_EXPORTS = _exports;
 })(typeof window !== "undefined" ? window : globalThis);
 

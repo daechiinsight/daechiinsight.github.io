@@ -29,9 +29,23 @@
   Object.keys(EL_GLOSS).forEach((k) => { if (!G[k]) G[k] = { h: EL_GLOSS[k][0], s: EL_GLOSS[k][1], b: EL_GLOSS[k][2] }; });
 
   // ── 상태
+  function defaultInput() {
+    return { name: "", date: "", time: "", lunar: false, leap: false, time_unknown: false, gender: "female", memo: "",
+      city: "seoul", taiyangshi: false, yajasi: true };
+  }
+  function normInput(obj, nameOverride) {
+    const d = defaultInput();
+    if (obj) Object.keys(obj).forEach((k) => { if (obj[k] !== undefined && obj[k] !== null) d[k] = obj[k]; });
+    if (!(SajuCore.CITIES || []).some((c) => c.code === d.city)) d.city = "seoul";
+    d.taiyangshi = !!d.taiyangshi;
+    d.yajasi = d.yajasi !== false;
+    if (nameOverride !== undefined) d.name = nameOverride;
+    return d;
+  }
   const S = {
     tab: "chart",
-    input: { name: "", date: "", time: "", lunar: false, leap: false, time_unknown: false, gender: "female", memo: "", taiyangshi: false },
+    input: defaultInput(),
+    formCollapsed: false,
     result: null, loading: false, error: "",
     saved: [],
     selDaeun: null, selYear: null,
@@ -43,8 +57,8 @@
   try {
     const sess = JSON.parse(sessionStorage.getItem(SESS_KEY) || "null");
     if (sess && sess.input) {
-      Object.assign(S.input, sess.input);
-      if (sess.result && sess.result.ok) S.result = sess.result;
+      S.input = normInput(sess.input);
+      if (sess.result && sess.result.ok) { S.result = sess.result; S.formCollapsed = true; }
       if (sess.tab) S.tab = sess.tab;
     }
   } catch (e) {}
@@ -178,32 +192,51 @@
   // ══════════════════════════════════════════════
   //  차트(명식표) 렌더링
   // ══════════════════════════════════════════════
+  function cityOptionsHtml(selected) {
+    return (SajuCore.CITIES || []).map((c) => `<option value="${esc(c.code)}" ${selected === c.code ? "selected" : ""}>${esc(SajuCore.cityLabel(c))}</option>`).join("");
+  }
+  function formSummaryText(i) {
+    const city = (SajuCore.CITIES || []).find((c) => c.code === i.city) || (SajuCore.CITIES || [])[0];
+    const dateTxt = i.date ? i.date.replace(/-/g, ".") : "";
+    const timeTxt = i.time_unknown || !i.time ? "시간 모름" : i.time;
+    return [dateTxt, timeTxt, city ? city.short : "서울", i.gender === "male" ? "남성" : "여성"].filter(Boolean).join(" · ");
+  }
+  function inputBarHtml() {
+    return `
+    <section class="card input-bar" id="input-bar">
+      <button type="button" class="bar-main" data-action="edit-input" aria-label="입력 수정">
+        <span class="bar-ico" aria-hidden="true">✏️</span><span class="bar-txt">${esc(formSummaryText(S.input))}</span>
+      </button>
+      <span class="bar-acts">
+        <button type="button" class="btn sm" data-action="edit-input">수정</button>
+        <button type="button" class="btn sm btn-ghost" data-action="reset-all">새 사주</button>
+      </span>
+    </section>`;
+  }
+
   function inputFormHtml() {
     const i = S.input;
     const lunarSel = i.lunar ? (i.leap ? "leap" : "lunar") : "solar";
+    if (S.result && S.result.ok && S.formCollapsed) return inputBarHtml();
     return `
     <section class="card" id="input-card">
-      <div class="sec-head"><h2 class="sec-title">사주 명식 입력 <small>命式 入力</small></h2><span class="sec-note">입력값은 저장을 누르기 전까지 이 화면에만 머뭅니다</span></div>
+      <div class="sec-head"><h2 class="sec-title">사주 명식 입력 <small>命式 入力</small></h2></div>
       <div class="form-grid">
-        <div class="field">
-          <label for="f-name">이름 · 별칭 <span class="muted" style="font-weight:500">(선택 · 저장할 때 표시)</span></label>
-          <input class="inp" id="f-name" type="text" maxlength="24" placeholder="예: 내 사주, 엄마" value="${esc(i.name)}" autocomplete="off">
-        </div>
         <div class="field">
           <label for="f-date">생년월일</label>
           <input class="inp" id="f-date" type="date" min="1900-01-01" max="2050-12-31" value="${esc(i.date)}">
         </div>
-        <div class="field span2">
+        <div class="field">
+          <label for="f-time">태어난 시간</label>
+          <input class="inp" id="f-time" type="time" value="${esc(i.time)}" ${i.time_unknown ? "disabled" : ""}>
+        </div>
+        <div class="field">
           <span class="field-label">양력 / 음력</span>
           <div class="seg" role="group" aria-label="양력 음력 선택">
             <button type="button" data-action="set-cal" data-cal="solar" aria-pressed="${lunarSel === "solar"}">양력</button>
-            <button type="button" data-action="set-cal" data-cal="lunar" aria-pressed="${lunarSel === "lunar"}">음력 (평달)</button>
-            <button type="button" data-action="set-cal" data-cal="leap" aria-pressed="${lunarSel === "leap"}">음력 (윤달)</button>
+            <button type="button" data-action="set-cal" data-cal="lunar" aria-pressed="${lunarSel === "lunar"}">음력</button>
+            <button type="button" data-action="set-cal" data-cal="leap" aria-pressed="${lunarSel === "leap"}">윤달</button>
           </div>
-        </div>
-        <div class="field">
-          <label for="f-time">태어난 시간 <span class="muted" style="font-weight:500">(모르면 비워 두세요)</span></label>
-          <input class="inp" id="f-time" type="time" value="${esc(i.time)}" ${i.time_unknown ? "disabled" : ""}>
         </div>
         <div class="field">
           <span class="field-label">성별</span>
@@ -213,20 +246,30 @@
           </div>
         </div>
         <div class="field span2">
-          <label class="check" for="f-taiyang"><input type="checkbox" id="f-taiyang" ${i.taiyangshi ? "checked" : ""}> 진태양시 보정 (서울 기준 지역 -32분 + 균시차)</label>
-          <label class="check" for="f-unknown"><input type="checkbox" id="f-unknown" ${i.time_unknown ? "checked" : ""}> 태어난 시간을 몰라요 (시주 없이 3주로 보기)</label>
+          <div class="field-label-row">
+            <label class="field-label" for="f-city">태어난 도시 · 보정</label>
+            <button type="button" class="help-btn" data-action="open-help" aria-label="보정값 도움말">?</button>
+          </div>
+          <select class="inp" id="f-city">${cityOptionsHtml(i.city)}</select>
+          <div class="toggles">
+            <label class="check" for="f-taiyang"><input type="checkbox" id="f-taiyang" ${i.taiyangshi ? "checked" : ""}> 시태양시</label>
+            <label class="check" for="f-yajasi"><input type="checkbox" id="f-yajasi" ${i.yajasi !== false ? "checked" : ""}> 야자시/조자시</label>
+            <label class="check" for="f-unknown"><input type="checkbox" id="f-unknown" ${i.time_unknown ? "checked" : ""}> 시간 모름</label>
+          </div>
         </div>
-        <div class="field span2">
-          <label for="f-memo">현재 상황 메모 <span class="muted" style="font-weight:500">(선택 — 7번 질문과 프롬프트에 반영)</span></label>
-          <input class="inp" id="f-memo" type="text" maxlength="120" placeholder="예: 30대 직장인, 올해 이직 고민" value="${esc(i.memo)}">
-        </div>
+        <details class="more-opts span2" ${(i.name || i.memo) ? "open" : ""}>
+          <summary>이름 · 상황 메모 (선택)</summary>
+          <div class="form-grid">
+            <div class="field"><label for="f-name">이름 · 별칭</label><input class="inp" id="f-name" type="text" maxlength="24" placeholder="예: 내 사주, 엄마" value="${esc(i.name)}" autocomplete="off"></div>
+            <div class="field"><label for="f-memo">현재 상황 메모</label><input class="inp" id="f-memo" type="text" maxlength="120" placeholder="예: 30대 직장인, 올해 이직 고민" value="${esc(i.memo)}"></div>
+          </div>
+        </details>
       </div>
       <div class="btn-row">
         <button type="button" class="btn primary" data-action="run" id="btn-run">만세력 · 5대 고전 풀이 보기</button>
-        <button type="button" class="btn" data-action="save-profile">이 사주 저장하기</button>
         <button type="button" class="btn btn-ghost" data-action="reset-all">초기화</button>
       </div>
-      <p class="form-hint">한양(양력·음력) 변환과 24절기 입절 시각은 한국천문연구원(KARI) 기준 자료로 계산합니다. 월주는 절입 시각, 연주는 입춘 기준이며 일주는 자정(00:00)에 바뀝니다.</p>
+      <p class="form-hint">입력한 사주는 이 기기에서만 계산·보관되고 서버로 전송되지 않습니다.</p>
     </section>`;
   }
 
@@ -287,7 +330,7 @@
       ${row("12운성", unCells)}
       ${row("12신살", s12Cells)}
     </div>
-    <p class="pillar-note">타일을 누르면 그 글자의 오행·십신 뜻풀이가 열립니다. 지장간은 지지 속에 숨은 천간(초기·중기·본기)이고, 12운성은 일간 기준 생명력의 12단계, 12신살은 년지 기준 열두 신살입니다.</p>`;
+    <p class="pillar-note">타일을 누르면 그 글자의 오행·십신 뜻풀이가 열립니다.</p>`;
   }
 
   function interactionsHtml(chart) {
@@ -347,7 +390,7 @@
       return `<div class="sinsal-col"><div class="ph">${labels[pl.key]}</div><div class="zhi">${esc(pl.zhi.ko)}${esc(pl.zhi.han)}</div><div class="ss12">${esc(pl.sinsal12 || "")}</div>${html}</div>`;
     }).join("");
     return `<div class="sinsal-cols">${cells}</div>
-      <p class="pillar-note">신살 이름을 눌러 뜻을 볼 수 있습니다. 신살은 사주의 보조 이름표로, 오행·십신의 큰 흐름을 대신하지 않습니다.</p>`;
+      <p class="pillar-note">신살 이름을 눌러 뜻을 볼 수 있습니다.</p>`;
   }
 
   // 도넛 SVG
@@ -367,7 +410,7 @@
     return `<svg class="donut-svg" viewBox="0 0 120 120" role="img" aria-label="${esc(centerLabel)} 도넛 차트">
       <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--card-3)" stroke-width="17"></circle>
       ${segs}
-      <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-family="Hahmlet, Pretendard, serif" font-size="17" font-weight="700" fill="var(--ink)">${esc(centerLabel)}</text>
+      <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="17" font-weight="800" fill="var(--ink)">${esc(centerLabel)}</text>
       <text x="${cx}" y="${cy + 17}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-2)">${esc(centerSub || "")}</text>
     </svg>`;
   }
@@ -452,28 +495,27 @@
       <div class="sec-head" style="width:100%; margin-bottom:0"><h3 class="sec-title" style="font-size:16px">나의 오행: ${esc(dm.short_label.replace(dm.elem, ""))}${esc(dm.elem)} <small>${esc(dm.han + ELEM_HANJA[dm.elem])}</small></h3></div>
       <div class="penta-legend"><span class="lg-saeng">→ 생(生) — 낳아 주는 시계 방향</span><span class="lg-geuk">→ 극(剋) — 누르는 안쪽 별</span></div>
       ${svg}
-      <p class="penta-note">원 안의 색이 차오른 만큼이 그 오행의 비율입니다. 맨 위가 나(일간)와 같은 비겁 자리이고, 시계 방향으로 식상 → 재성 → 관성 → 인성 순입니다.</p>
+      <p class="penta-note">색이 차오른 만큼이 그 오행의 비율입니다. 맨 위가 나(일간)와 같은 비겁, 시계 방향으로 식상 → 재성 → 관성 → 인성입니다.</p>
     </div>`;
   }
 
   function yongCardHtml(result) {
     const y = result.yong, st = result.chart.strength;
-    const pills = [
-      ["억부용신", y.eokbu], ["조후용신", y.johu], ["격국용신", y.gyeok], ["종합 용신", y.primary],
-      ["희신", y.hui], ["기신", y.gi], ["구신", y.gu], ["한신", y.han]
-    ].map(([role, o]) => `<button type="button" class="yong-pill ${elc(o.elem)}" data-term="${esc(role)}" aria-label="${esc(role + " " + o.label)}"><span class="r">${esc(role)}</span><span class="v">${esc(o.elem)}(${esc(o.hanja)})</span></button>`).join("");
+    const pill = (role, o, label) => `<button type="button" class="yong-pill ${elc(o.elem)}" data-term="${esc(role)}" aria-label="${esc(role + " " + o.label)}"><span class="r">${esc(label || role)}</span><span class="v">${esc(o.elem)}(${esc(o.hanja)})</span></button>`;
     const pctIdx = Math.max(0, Math.min(100, st.index));
     return `
-    <div class="sec-head" style="margin-top:2px"><h3 class="sec-title" style="font-size:16px">용신 <small>用神</small></h3></div>
+    <div class="sec-head" style="margin-top:2px"><h3 class="sec-title" style="font-size:18px">용신 <small>用神</small></h3></div>
     <div class="yong-card">
-      <div class="yong-row">${pills}</div>
+      <div class="yong-row"><span class="yong-lab core">핵심</span>${pill("종합 용신", y.primary, "용신")}${pill("희신", y.hui, "희신")}</div>
+      <div class="yong-row"><span class="yong-lab warn">주의</span>${pill("기신", y.gi, "기신")}${pill("구신", y.gu, "구신")}</div>
+      <p class="yong-detail">억부용신 ${esc(y.eokbu.label)} · 조후용신 ${esc(y.johu.label)} · 격국용신 ${esc(y.gyeok.label)} · 한신 ${esc(y.han.label)}</p>
       <div class="strength-box">
         <div class="strength-top"><span class="strength-verdict">신강/신약 지수 · ${esc(st.verdict)}(${esc(st.hanja)})</span><span class="strength-idx">${st.index} / 100</span></div>
         <div class="gauge" aria-hidden="true"><span class="marker" style="left:${pctIdx}%"></span></div>
         <div class="gauge-labels"><span>극약</span><span>태약</span><span>신약</span><span>중화</span><span>신강</span><span>태강</span><span>극왕</span></div>
         <p class="strength-desc">이 사주는 <b>${esc(st.verdict)}(${esc(st.hanja)})</b>한 사주입니다. ${esc(st.desc)} ${st.deukryeong ? "월령을 얻었고(득령)," : "월령은 얻지 못했고(실령),"} ${st.tonggeun ? "지지에 뿌리를 두었습니다(통근)." : "지지에 뿌리가 가볍습니다."}</p>
       </div>
-      <p class="small muted" style="margin:0">종합 용신 <b>${esc(y.primary.label)}</b> — ${esc(y.primary.meaning)}</p>
+      <p class="yong-detail" style="margin:0">종합 용신 <b>${esc(y.primary.label)}</b> — ${esc(y.primary.meaning)}</p>
     </div>`;
   }
 
@@ -595,12 +637,13 @@
     if (!r || !r.ok) return `<section class="card empty-state"><div class="es-seal">命</div><h2>생년월일시를 입력하면 명식첩이 펼쳐집니다</h2><p>만세력(연·월·일·시 4주, 지장간, 십신, 12운성, 대운·세운·월운)과 5대 고전 해설, 15가지 심층 질문의 핵심 풀이가 한 장에 담깁니다.<br>입력한 사주는 이 기기의 화면·세션에만 머물고, [이 사주 저장하기]를 누를 때만 이 브라우저에 보관됩니다.</p></section>`;
     const m = r.meta, ch = r.chart;
     const ty = m.taiyangshi && m.taiyangshi.applied;
+    const yj = m.taiyangshi && m.taiyangshi.yajasi;
     const lunarCls = m.lunar_text.includes("윤") ? "음(윤달)" : "음(평달)";
     const genderTxt = m.gender_text;
     return `
     <section class="card">
       <div class="result-head">
-        <h2 class="rh-title">${esc(ch.day_master.label)} · ${esc(ch.ilju.ganzhi_ko)}일주 <small class="muted" style="font-family:var(--sans);font-size:12px;font-weight:600">(${esc(ch.ilju.ganzhi)})</small></h2>
+        <h2 class="rh-title">${esc(ch.day_master.label)} · ${esc(ch.ilju.ganzhi_ko)}일주 <small class="muted" style="font-size:13.5px;font-weight:600">(${esc(ch.ilju.ganzhi)})</small></h2>
         <div class="badges">
           <span class="badge">${esc(ch.gyeokguk.name)}(${esc(ch.gyeokguk.hanja)})</span>
           <span class="badge">${esc(ch.strength.verdict)}(${esc(ch.strength.hanja)})</span>
@@ -609,9 +652,12 @@
         </div>
         <div class="rh-sub">
           <b>양 ${esc(m.solar.replace(/-/g, "/"))} ${esc(m.input_time_text || m.time_text)}</b> · ${esc(lunarCls)} ${esc(m.lunar_text.replace("음력 ", "").replace(/년 /, "/").replace(/월 /, "/").replace("일", ""))} ${esc(m.input_time_text || m.time_text)} · ${esc(m.solar_text)}생 ${esc(genderTxt)}
-          ${ty ? `<br><b>진태양시 ${esc(m.taiyangshi.corrected_time.replace(/-/g, "/").replace(" ", " "))}</b> <span class="muted">(보정: ${esc(m.taiyangshi.note)})</span>` : ""}
-          <br><span class="muted">입절: ${esc(m.prev_term.name)} ${esc(m.prev_term.time)} ~ ${esc(m.next_term.name)} ${esc(m.next_term.time)} · 사주 해 ${m.saju_year}년 · 월지 ${esc(BRANCH_KO_OF(ch.month_branch))}월</span>
+          ${ty ? `<br><b>보정 시각 ${esc(m.taiyangshi.corrected_time.replace(/-/g, "/"))}</b> <span class="muted">(${esc(m.taiyangshi.note)})</span>` : ""}
+          <br><span class="muted">일주 경계: ${yj ? "자정 (야자시/조자시 분리)" : "23시 (전통 자시)"} · 입절: ${esc(m.prev_term.name)} ${esc(m.prev_term.time)} ~ ${esc(m.next_term.name)} ${esc(m.next_term.time)} · 사주 해 ${m.saju_year}년</span>
           ${m.memo ? `<br>상황 메모: ${esc(m.memo)}` : ""}
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn sm" data-action="save-profile">이 사주 저장하기</button>
         </div>
       </div>
     </section>
@@ -647,23 +693,24 @@
   function renderChart() {
     const host = $("#panel-chart");
     if (!host) return;
-    host.innerHTML = inputFormHtml() + savedBoxHtml() + `<div id="chart-result">${chartResultHtml()}</div>`;
+    host.innerHTML = inputFormHtml() + `<div id="chart-result">${chartResultHtml()}</div>` + savedBoxHtml();
     // 입력값 이벤트
     const bind = (id, fn) => { const el = $(id, host); if (el) el.addEventListener("input", fn); };
     bind("#f-name", (e) => { S.input.name = e.target.value; });
     bind("#f-date", (e) => { S.input.date = e.target.value; });
     bind("#f-time", (e) => { S.input.time = e.target.value; });
     bind("#f-memo", (e) => { S.input.memo = e.target.value; });
+    const cy = $("#f-city", host); if (cy) cy.addEventListener("change", (e) => { S.input.city = e.target.value; });
     const ty = $("#f-taiyang", host); if (ty) ty.addEventListener("change", (e) => { S.input.taiyangshi = e.target.checked; });
+    const yj = $("#f-yajasi", host); if (yj) yj.addEventListener("change", (e) => { S.input.yajasi = e.target.checked; });
     const un = $("#f-unknown", host); if (un) un.addEventListener("change", (e) => { S.input.time_unknown = e.target.checked; const ti = $("#f-time", host); if (ti) ti.disabled = e.target.checked; });
-    glossaryize(host);
     // SVG 대운 막대 키보드 접근
     $$('[data-action="pick-daeun"]', host).forEach((el) => { if (el.tagName.toLowerCase() === "g") el.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); el.dispatchEvent(new MouseEvent("click", { bubbles: true })); } }); });
   }
 
   function renderChartResultOnly() {
     const host = $("#chart-result");
-    if (host) { host.innerHTML = chartResultHtml(); glossaryize(host); }
+    if (host) { host.innerHTML = chartResultHtml(); }
     const btn = $("#btn-run");
     if (btn) { btn.disabled = S.loading; btn.textContent = S.loading ? "명식을 펼치는 중…" : "만세력 · 5대 고전 풀이 보기"; }
   }
@@ -693,7 +740,6 @@
       </section>`;
     }).join("");
     host.innerHTML = intro + cards;
-    glossaryize(host);
   }
 
   // ══════════════════════════════════════════════
@@ -735,7 +781,6 @@
       </section>`;
     }).join("");
     host.innerHTML = head + cards;
-    glossaryize(host);
   }
 
   // ══════════════════════════════════════════════
@@ -752,8 +797,19 @@
     const time = (($("#fam-time") || {}).value || "").trim();
     const unknown = !!($("#fam-unknown") || {}).checked || !time;
     const gender = ($("#fam-gender") || {}).value || "female";
+    const city = ($("#fam-city") || {}).value || "seoul";
     const ty = !!($("#fam-taiyang") || {}).checked;
-    return { relation: rel, alias: alias || REL_LABEL[rel], input: { name: alias || REL_LABEL[rel], date, time: unknown ? "" : time, time_unknown: unknown, lunar: cal !== "solar", leap: cal === "leap", gender, memo: "", taiyangshi: ty } };
+    const yjEl = $("#fam-yajasi");
+    const yj = yjEl ? !!yjEl.checked : true;
+    return { relation: rel, alias: alias || REL_LABEL[rel], input: { name: alias || REL_LABEL[rel], date, time: unknown ? "" : time, time_unknown: unknown, lunar: cal !== "solar", leap: cal === "leap", gender, memo: "", city, taiyangshi: ty, yajasi: yj } };
+  }
+  function famCorrectionText(p) {
+    const ty = p.result && p.result.meta && p.result.meta.taiyangshi;
+    if (!ty) return "";
+    const parts = [ty.city_short || "서울"];
+    if (ty.applied) parts.push(ty.eot_applied ? `${ty.offset_min > 0 ? "-" : "+"}${Math.abs(ty.offset_min)}분(시태양시)` : `-${ty.region_min}분`);
+    parts.push(ty.yajasi ? "야자시/조자시" : "전통 자시");
+    return parts.join(" · ");
   }
   function makePerson(relation, alias, input, result) {
     return { pid: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), relation, alias, input, result };
@@ -871,14 +927,14 @@
     ensureBasePerson();
     const people = S.fam.people;
     const baseCard = people.length ? people.map((p, i) => `<div class="person-chip">
-        <div class="pc-main"><b>${esc(p.alias)}</b> <span class="badge" style="min-height:20px;padding:0 6px;font-size:10px">${p.relation === "me" ? "기준 인물" : REL_LABEL[p.relation]}</span><span>${esc(p.result.chart.day_master.label)} · ${esc(p.result.chart.gyeokguk.name)} · ${esc(p.result.chart.strength.verdict)} · 용신 ${esc(p.result.yong.primary.label)} · 양 ${esc(p.result.meta.solar)}</span></div>
+        <div class="pc-main"><b>${esc(p.alias)}</b> <span class="badge" style="min-height:24px;padding:0 8px;font-size:12.5px">${p.relation === "me" ? "기준 인물" : REL_LABEL[p.relation]}</span><span>${esc(p.result.chart.day_master.label)} · ${esc(p.result.chart.gyeokguk.name)} · ${esc(p.result.chart.strength.verdict)} · 용신 ${esc(p.result.yong.primary.label)} · 양 ${esc(p.result.meta.solar)}</span><span class="pc-corr">${esc(famCorrectionText(p))}</span></div>
         ${p.relation === "me" ? "" : `<button type="button" class="mini-x" data-action="fam-del" data-pid="${esc(p.pid)}" aria-label="${esc(p.alias)} 삭제">✕</button>`}
       </div>`).join("") : `<p class="muted small" style="margin:0">아직 기준 인물이 없습니다. 명식표에서 내 사주를 먼저 보거나, 아래에서 가족을 바로 추가해 보세요.</p>`;
     const savedChips = S.saved.length ? `<div class="saved-box" style="margin-top:8px"><div class="sec-note" style="font-weight:700">저장된 사주에서 추가</div><div class="saved-chips">${S.saved.map((sp) => `<button type="button" class="chip" data-action="fam-add-saved" data-id="${esc(sp.id)}">＋ ${esc(sp.name)} <small class="muted">${esc((sp.input && sp.input.date) || "")}</small></button>`).join("")}</div></div>` : "";
     host.innerHTML = `
     <section class="card">
       <div class="sec-head"><h2 class="sec-title">가족 궁합 <small>家族 宮合</small></h2><span class="sec-note">최대 5명 (기준 인물 포함)</span></div>
-      <p class="fam-intro" style="margin:0 0 8px">기준 인물(나)과 가족을 더해 두 사람의 천간 합·충, 지지 육합·삼합·방합·충·형·원진·파·해, <b>오행 상호 보완도</b>, <b>조후 균형</b>, 관계별 소통법을 고전 명리 기준으로 풀어 드립니다. 입력한 사주는 서버로 저장되지 않고 이 화면(세션)에만 머물며, [저장하기]를 누른 사주만 이 브라우저에 보관됩니다.</p>
+      <p class="fam-intro" style="margin:0 0 8px">기준 인물(나)과 가족을 더해 천간 합·충, 지지 합·충·형·원진, <b>오행 상호 보완도</b>, <b>조후 균형</b>, 관계별 소통법을 풀어 드립니다. [저장하기]를 누른 사주만 이 브라우저에 보관됩니다.</p>
       <div class="sec-note" style="font-weight:800; margin:4px 0">우리 가족 (${people.length}/5)</div>
       <div class="fam-list">${baseCard}</div>
       ${savedChips}
@@ -891,7 +947,8 @@
           <div class="field"><label for="fam-cal">양력 / 음력</label><select class="inp" id="fam-cal"><option value="solar">양력</option><option value="lunar">음력 (평달)</option><option value="leap">음력 (윤달)</option></select></div>
           <div class="field"><label for="fam-time">태어난 시간 (모르면 비움)</label><input class="inp" id="fam-time" type="time"></div>
           <div class="field"><label for="fam-gender">성별</label><select class="inp" id="fam-gender"><option value="female">여성</option><option value="male">남성</option></select></div>
-          <div class="field span2"><label class="check"><input type="checkbox" id="fam-unknown"> 시간을 몰라요</label><label class="check"><input type="checkbox" id="fam-taiyang"> 진태양시 보정 (서울 기준)</label></div>
+          <div class="field span2"><label class="field-label" for="fam-city">태어난 도시 · 보정</label><select class="inp" id="fam-city">${cityOptionsHtml("seoul")}</select>
+            <div class="toggles"><label class="check"><input type="checkbox" id="fam-taiyang"> 시태양시</label><label class="check"><input type="checkbox" id="fam-yajasi" checked> 야자시/조자시</label><label class="check"><input type="checkbox" id="fam-unknown"> 시간 모름</label></div></div>
         </div>
         <div class="btn-row"><button type="button" class="btn primary" data-action="fam-add" ${S.fam.busy ? "disabled" : ""}>${S.fam.busy ? "궁합 계산 중…" : "추가하고 궁합 보기"}</button></div>
       </details>
@@ -935,6 +992,30 @@
         <div class="sheet-head"><div class="sh-title"><h3>${esc(title)}</h3><div class="sh-sub">아래 글을 길게 눌러 전체 선택 → 복사하거나, [전체 선택]을 누르세요.</div></div><button type="button" class="iconbtn" data-action="close-sheet" aria-label="닫기">✕</button></div>
         <textarea id="copy-area" class="copy-area" readonly rows="10">${esc(text)}</textarea>
         <div class="btn-row"><button type="button" class="btn primary" data-action="copy-select-all">전체 선택</button><button type="button" class="btn" data-action="copy-try">복사해 보기</button></div>
+      </div>
+    </div>`;
+  }
+
+  function renderHelpSheetHtml() {
+    return `<div class="sheet-backdrop" data-action="sheet-backdrop">
+      <div class="sheet help-sheet" role="dialog" aria-modal="true" aria-label="보정값 안내">
+        <div class="sheet-head">
+          <div class="sh-title"><span class="cat">추가 보정값</span><h3>태어난 도시 · 시태양시 · 야자시/조자시</h3></div>
+          <button type="button" class="iconbtn" data-action="close-sheet" aria-label="닫기">✕</button>
+        </div>
+        <div class="hs">
+          <h4>태어난 도시 — 지역시 보정</h4>
+          <p>우리나라 표준시는 동경 135도 기준인데, 서울은 동경 127도 부근이라 해가 시계보다 약 32분 늦게 움직입니다. 태어난 도시를 고르면 그 지역의 경도 차이만큼 시각을 뒤로 돌려 시주와 일주 경계를 정합니다.</p>
+          <div class="ex">서울 -32분 · 인천 -33분 · 부산 -24분 · 제주 -34분<br>‘표준시 그대로’를 고르면 보정하지 않습니다.</div>
+          <h4>시태양시 — 진태양시 · 균시차</h4>
+          <p>시태양시는 지구에서 보이는 태양의 위치를 기준으로 한 시간으로, 앙부일구 같은 해시계가 그 예입니다. 지금 쓰는 표준시는 태양의 1년 평균 움직임으로 만든 평균 태양시라, 날짜마다 실제 태양과 ±16분 안팎 차이(균시차)가 생깁니다.</p>
+          <p>켜면 선택한 도시의 지역시 보정에 그날의 균시차를 더해 시주를 계산합니다. 과거 해시계로 본 고전 방식에 더 가깝습니다.</p>
+          <h4>야자시 / 조자시</h4>
+          <p>전통적으로 하루는 자시(子時)에 시작해 해시(亥時)에 끝나고, 자시는 밤 11시부터 새벽 1시까지로 자정을 걸칩니다. 이 가운데 자정 전 한 시간(23:00~23:59)을 야자시, 자정 뒤 한 시간(00:00~00:59)을 조자시라고 부릅니다.</p>
+          <p><b>켜짐(야자시/조자시 분리)</b> — 날이 바뀌는 때를 자정으로 봅니다. 23시대(야자시)에는 일주를 전날 그대로 두고 시주만 자시로 계산하며, 00시(조자시)부터 다음 날 일주가 됩니다.</p>
+          <p><b>꺼짐(전통 자시)</b> — 자시가 시작되는 23:00부터 바로 다음 날 일주로 바뀝니다.</p>
+          <p>시주 천간은 두 기준 모두 자시가 속한 날(다음 날)의 일간으로 정합니다(오자둔·시두법). 보정된 시각은 시주와 자정 전후 일주에 쓰이고, 연주·월주(절기 경계)와 대운은 실제 출생 시각을 기준으로 합니다.</p>
+        </div>
       </div>
     </div>`;
   }
@@ -1004,10 +1085,10 @@
   function renderSheet() {
     const root = $("#sheet-root"); if (!root) return;
     if (S.sheet && S.sheet.type === "term") root.innerHTML = renderTermSheetHtml(S.sheet.key);
+    else if (S.sheet && S.sheet.type === "help") root.innerHTML = renderHelpSheetHtml();
     else if (S.sheet && S.sheet.type === "copy") root.innerHTML = renderCopySheetHtml(S.sheet.title, S.sheet.text);
     else if (S.cal) root.innerHTML = calendarSheetHtml();
     else { root.innerHTML = ""; return; }
-    glossaryize(root);
     const closeBtn = root.querySelector('[data-action="close-sheet"]');
     if (S.sheet && S.sheet.type === "copy") {
       const ta = root.querySelector("#copy-area");
@@ -1046,14 +1127,15 @@
     S.loading = false;
     if (!res || !res.ok) { S.error = (res && res.error) || "계산하지 못했어요."; renderChartResultOnly(); return; }
     S.result = res;
+    S.formCollapsed = true;
     persistSession();
-    renderChartResultOnly();
-    const box = $("#chart-result"); if (box) { const top = box.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top, behavior: "smooth" }); }
+    renderChart();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function resetAll() {
-    S.input = { name: "", date: "", time: "", lunar: false, leap: false, time_unknown: false, gender: "female", memo: "", taiyangshi: false };
-    S.result = null; S.error = ""; S.selDaeun = null; S.selYear = null; S.selMonth = null; S.selInter = null; S.openQ = null; S.openClassic = 0;
+    S.input = defaultInput();
+    S.result = null; S.error = ""; S.formCollapsed = false; S.selDaeun = null; S.selYear = null; S.selMonth = null; S.selInter = null; S.openQ = null; S.openClassic = 0;
     try { sessionStorage.removeItem(SESS_KEY); } catch (e) {}
     renderChart();
     toast("입력과 결과를 비웠어요");
@@ -1076,6 +1158,8 @@
     const act = a.dataset.action;
     if (act === "sheet-backdrop") { if (e.target === a) closeSheet(); return; }
     if (act === "close-sheet") { closeSheet(); return; }
+    if (act === "open-help") { S.sheet = { type: "help" }; S.cal = null; renderSheet(); return; }
+    if (act === "edit-input") { S.formCollapsed = false; renderChart(); const fd = $("#f-date"); if (fd && !S.input.date) { try { fd.focus(); } catch (err) {} } return; }
     if (act === "go-tab") { switchTab(a.dataset.tab); return; }
     if (act === "set-cal") {
       S.input.lunar = a.dataset.cal !== "solar"; S.input.leap = a.dataset.cal === "leap";
@@ -1097,8 +1181,8 @@
     }
     if (act === "load-saved") {
       const p = S.saved.find((x) => x.id === a.dataset.id); if (!p) return;
-      S.input = Object.assign({ name: "", date: "", time: "", lunar: false, leap: false, time_unknown: false, gender: "female", memo: "", taiyangshi: false }, p.input, { name: p.name });
-      S.result = null; renderChart(); await runAnalyze();
+      S.input = normInput(p.input, p.name);
+      S.result = null; S.formCollapsed = false; renderChart(); await runAnalyze();
       return;
     }
     if (act === "del-saved") { deleteProfile(a.dataset.id); renderChart(); toast("삭제했어요"); return; }
@@ -1131,7 +1215,7 @@
     if (act === "fam-add-saved") {
       const sp = S.saved.find((x) => x.id === a.dataset.id); if (!sp) return;
       const rel = (($("#fam-relation") || {}).value) || "spouse";
-      const input = Object.assign({ name: "", date: "", time: "", lunar: false, leap: false, time_unknown: false, gender: "female", memo: "", taiyangshi: false }, sp.input);
+      const input = normInput(sp.input, "");
       if (S.fam.people.length >= 5) { toast("가족은 기준 인물 포함 최대 5명까지 볼 수 있어요"); return; }
       S.fam.busy = true; renderFamily();
       const res = await analyze(input);
@@ -1167,8 +1251,6 @@
     renderTabs();
     switchTab(S.tab || "chart", true);
     if (IS_WEB) { const at = document.querySelector(".web-tabs .tab.active"); if (at) at.scrollIntoView({ inline: "center", block: "nearest" }); }
-    glossaryize(document.querySelector(".masthead"));
-    glossaryize(document.querySelector(".web-hero"));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
