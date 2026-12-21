@@ -433,6 +433,7 @@ button{cursor:pointer}
       <a class="tab" href="/books/"><span class="ti">📚</span>필독서</a>
       <a class="tab active" href="/outing/" aria-current="page"><span class="ti">🏛️</span>나들이</a>
       <a class="tab" href="/saju/"><span class="ti">🔮</span>사주</a>
+      <a class="tab" href="https://blog.naver.com/electricallly" target="_blank" rel="noopener">네이버 블로그</a>
     </nav>
   </div>
   <header class="hero">
@@ -2767,7 +2768,8 @@ init();
     ["a.tab[href*='/special/']", "tab_special"],
     ["a.tab[href*='/news/']", "tab_news"],
     ["a.tab[href*='/books/']", "tab_books"],
-    ["a.tab[href*='/saju/']", "tab_saju"]
+    ["a.tab[href*='/saju/']", "tab_saju"],
+    ["a.tab[href*='blog.naver.com']", "tab_blog"]
   ];
   document.addEventListener("click", function (ev) {
     var el = ev.target;
