@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🔮 5대 고전 사주 명리관 | 대치동 학원 연구소</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3ecdd">
+<meta name="description" content="《연해자평》·《삼명통회》·《적천수》·《자평진전》·《궁통보감》 5대 고전으로 읽는 사주 명리관. 만세력(4주·지장간·십신·12운성·대운·세운·월운·일진 달력), 5대 고전 입체 해설, 15가지 심층 질문, 가족 궁합까지 한 페이지에. 입력한 사주는 내 브라우저 안에서만 계산됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="대치동 학원 연구소">
+<meta property="og:title" content="🔮 5대 고전 사주 명리관 — 연해자평·삼명통회·적천수·자평진전·궁통보감">
+<meta property="og:description" content="만세력 + 5대 고전 입체 해설 + 15가지 심층 질문 + 가족 궁합 + 일진 달력. 생년월일시를 넣으면 사주 명식첩이 한 장에 펼쳐집니다.">
+<meta property="og:url" content="https://daechiinsight.github.io/saju/">
+<meta property="og:image" content="https://daechiinsight.github.io/assets/og-saju.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🔮 5대 고전 사주 명리관">
+<meta name="twitter:description" content="연해자평·삼명통회·적천수·자평진전·궁통보감으로 읽는 만세력·궁합·일진 달력.">
+<meta name="twitter:image" content="https://daechiinsight.github.io/assets/og-saju.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="web-top">
+    <a class="pf-card" href="https://daechiinsight.github.io/" target="_blank" rel="noopener sponsored">
+      <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h2.4l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 7H6"></path></svg></span>
+      <span class="pf-b">
+        <span class="pf-t">열일하는 방장을 위해 쿠팡 구매 부탁드려요 🛒</span>
+        <span class="pf-l">대치동 카톡방 엄마들이 강추하는 제품 엄선 →</span>
+      </span>
+    </a>
+    <p class="ad-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <nav class="web-tabs" aria-label="대치동 학원 연구소 바로가기">
+      <a class="tab" href="/seminar/"><span>🗓️</span>설명회</a>
+      <a class="tab" href="/map/"><span>🗺️</span>지도</a>
+      <a class="tab" href="/special/"><span>❄️</span>특강</a>
+      <a class="tab" href="/news/"><span>📰</span>뉴스</a>
+      <a class="tab" href="/books/"><span>📚</span>필독서</a>
+      <a class="tab" href="/outing/"><span>🏛️</span>나들이</a>
+      <a class="tab active" href="/saju/" aria-current="page"><span>🔮</span>사주</a>
+    </nav>
+  </div>
+  <header class="web-hero">
+    <h1>🔮 5대 고전 사주 명리관</h1>
+    <p>《연해자평》·《삼명통회》·《적천수》·《자평진전》·《궁통보감》 다섯 렌즈로 읽는 만세력 · 5대 고전 해설 · 15가지 심층 질문 · 가족 궁합 · 일진 달력<br>입력한 사주는 접속한 사람의 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. [이 사주 저장하기]를 누른 사주만 내 기기에 보관됩니다.</p>
+  </header>
+  <main id="app-root"></main>
+  <footer class="web-foot">🇰🇷 대치동 학원 연구소 · 5대 고전 사주 명리관<br>만세력 절기: 태양 황경 천문 계산 · 음양력: 한국천문연구원(KARI) 자료 기준</footer>
+</div>
+<div id="sheet-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>window.SAJU_MODE = "web";</script>
+<script src="./tables.js"></script>
+<script src="./glossary.js"></script>
+<script src="./saju_core.js"></script>
+<script src="./app.js"></script>
+<!-- 사주 페이지 트래픽 카운터 (SetGet) — github.io 배포본만 -->
+<script>
+(function () {
+  if (!/(^|\.)daechiinsight\.github\.io$/.test(location.hostname)) { return; }
+  var BASE = "https://setget.net/incr/daechi_saju_v1_";
+  function send(key) {
+    var url = BASE + key + "?history=true";
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, "1")) { return; } } catch (e) {}
+    try { fetch(url, { method: "POST", body: "1", mode: "no-cors", cache: "no-store", keepalive: true }); } catch (e) {}
+  }
+  try {
+    if (!sessionStorage.getItem("dsaju_seen")) {
+      sessionStorage.setItem("dsaju_seen", "1");
+      send("visits");
+    }
+  } catch (e) { send("visits"); }
+  var RULES = [
+    ["a.pf-card", "banner_clicks"],
+    ["a.tab[href*='/seminar/']", "tab_seminar"],
+    ["a.tab[href*='/map/']", "tab_map"],
+    ["a.tab[href*='/special/']", "tab_special"],
+    ["a.tab[href*='/news/']", "tab_news"],
+    ["a.tab[href*='/books/']", "tab_books"],
+    ["a.tab[href*='/outing/']", "tab_outing"]
+  ];
+  document.addEventListener("click", function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) { return; }
+    for (var i = 0; i < RULES.length; i++) {
+      if (el.closest(RULES[i][0])) { send(RULES[i][1]); break; }
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>
