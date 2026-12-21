@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>saju rekey helper (temporary)</title>
+</head>
+<body style="font-family:sans-serif;padding:20px">
+<h1 style="font-size:15px">saju payload helper (임시)</h1>
+<p id="s" style="font-size:13px">대기</p>
+<button id="go" type="button" style="height:44px;padding:0 16px;font-size:15px">plaintext 내려받기</button>
+<script>
+(function () {
+  var out = document.getElementById('s');
+  function b64d(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  document.getElementById('go').addEventListener('click', function () {
+    var k = null; try { k = localStorage.getItem('dch_k'); } catch (e) {}
+    if (!k) { out.textContent = 'no saved key'; return; }
+    out.textContent = 'working…';
+    fetch('payload.enc', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (env) {
+      var ct = Array.isArray(env.ct) ? env.ct.join('') : env.ct;
+      return crypto.subtle.importKey('raw', b64d(k), { name: 'AES-GCM' }, true, ['decrypt'])
+        .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(env.iv) }, key, b64d(ct)); });
+    }).then(function (buf) {
+      var text = new TextDecoder().decode(buf);
+      var blob = new Blob([text], { type: 'text/html' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'saju-plain.html';
+      document.body.appendChild(a); a.click();
+      out.textContent = 'done ' + text.length + ' chars';
+    }).catch(function (e) { out.textContent = 'error ' + e; });
+  });
+})();
+</script>
+</body>
+</html>
