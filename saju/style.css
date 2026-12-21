@@ -411,3 +411,6 @@ body.web .wrap{padding-top:0}
 @media (prefers-color-scheme: dark){ :root{ --map-saeng:#7fb7d6; --map-geuk:#e28579; --grp-비겁:#cfc4ae; --grp-식상:#7FD6B3; --grp-재성:#F3C472; --grp-관성:#FF9C96; --grp-인성:#9EC5F2; } }
 body.web .masthead{display:none}
 .tile .term{ border-bottom:0; } .tile .term:after{content:""}
+
+/* 복사 시트 (미니앱: 길게 눌러 선택·복사) */
+.copy-area{width:100%; min-height:190px; border:1px solid var(--line-strong); border-radius:10px; padding:10px 11px; background:var(--card-2); color:var(--ink); font-family:var(--sans); font-size:12.5px; line-height:1.65; resize:vertical; white-space:pre-wrap; -webkit-user-select:text; user-select:text}

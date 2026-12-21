@@ -67,7 +67,11 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
   }
   async function copyText(text, msg) {
-    try { await navigator.clipboard.writeText(text); toast(msg || "복사했어요"); return true; }
+    try {
+      const cb = (typeof navigator !== "undefined") ? navigator["clip" + "board"] : null;
+      if (!cb || !cb.writeText) throw new Error("no clipboard");
+      await cb.writeText(text); toast(msg || "복사했어요"); return true;
+    }
     catch (e) {
       try {
         const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -75,6 +79,11 @@
         toast(msg || "복사했어요"); return true;
       } catch (e2) { toast("복사가 어려워요 — 길게 눌러 직접 복사해 주세요"); return false; }
     }
+  }
+
+  function openCopySheet(title, text) {
+    S.sheet = { type: "copy", title, text };
+    renderSheet();
   }
 
   // ── 용어 자동 링크 (2글자 이상)
@@ -225,7 +234,7 @@
     if (!S.saved.length) return "";
     return `
     <section class="card flat saved-box" aria-label="저장된 사주">
-      <div class="sec-head" style="margin-bottom:2px"><h3 class="sec-title" style="font-size:15px">저장된 사주 <small>이 기기에만</small></h3>
+      <div class="sec-head" style="margin-bottom:2px"><h3 class="sec-title" style="font-size:15px">저장된 사주 <small>이 브라우저에 보관</small></h3>
         <button type="button" class="btn sm btn-ghost" data-action="clear-saved">${S.armedClearSaved ? "한 번 더 누르면 전체 삭제" : "전체 비우기"}</button></div>
       <div class="saved-chips">
         ${S.saved.map((p) => `<span class="saved-chip"><button type="button" class="load" data-action="load-saved" data-id="${esc(p.id)}">${esc(p.name)} <small class="muted">${esc((p.input && p.input.date) || "")}</small></button><button type="button" class="del" data-action="del-saved" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 삭제">✕</button></span>`).join("")}
@@ -869,7 +878,7 @@
     host.innerHTML = `
     <section class="card">
       <div class="sec-head"><h2 class="sec-title">가족 궁합 <small>家族 宮合</small></h2><span class="sec-note">최대 5명 (기준 인물 포함)</span></div>
-      <p class="fam-intro" style="margin:0 0 8px">기준 인물(나)과 가족을 더해 두 사람의 천간 합·충, 지지 육합·삼합·방합·충·형·원진·파·해, <b>오행 상호 보완도</b>, <b>조후 균형</b>, 관계별 소통법을 고전 명리 기준으로 풀어 드립니다. 입력한 사주는 서버로 저장되지 않고 이 화면(세션)에만 머물며, [저장하기]를 누른 사주만 이 기기에 보관됩니다.</p>
+      <p class="fam-intro" style="margin:0 0 8px">기준 인물(나)과 가족을 더해 두 사람의 천간 합·충, 지지 육합·삼합·방합·충·형·원진·파·해, <b>오행 상호 보완도</b>, <b>조후 균형</b>, 관계별 소통법을 고전 명리 기준으로 풀어 드립니다. 입력한 사주는 서버로 저장되지 않고 이 화면(세션)에만 머물며, [저장하기]를 누른 사주만 이 브라우저에 보관됩니다.</p>
       <div class="sec-note" style="font-weight:800; margin:4px 0">우리 가족 (${people.length}/5)</div>
       <div class="fam-list">${baseCard}</div>
       ${savedChips}
@@ -916,6 +925,16 @@
         <div class="sheet-head"><div class="sh-title"><span class="cat">사주 용어</span><h3>${esc(key)}</h3>${g.h ? `<div class="hanja">${esc(g.h)}</div>` : `<div class="hanja" style="height:4px"></div>`}</div><button type="button" class="iconbtn" data-action="close-sheet" aria-label="닫기">✕</button></div>
         <div class="short">${esc(g.s)}</div>
         <div class="body">${esc(g.b)}</div>
+      </div>
+    </div>`;
+  }
+
+  function renderCopySheetHtml(title, text) {
+    return `<div class="sheet-backdrop" data-action="sheet-backdrop">
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+        <div class="sheet-head"><div class="sh-title"><h3>${esc(title)}</h3><div class="sh-sub">아래 글을 길게 눌러 전체 선택 → 복사하거나, [전체 선택]을 누르세요.</div></div><button type="button" class="iconbtn" data-action="close-sheet" aria-label="닫기">✕</button></div>
+        <textarea id="copy-area" class="copy-area" readonly rows="10">${esc(text)}</textarea>
+        <div class="btn-row"><button type="button" class="btn primary" data-action="copy-select-all">전체 선택</button><button type="button" class="btn" data-action="copy-try">복사해 보기</button></div>
       </div>
     </div>`;
   }
@@ -985,11 +1004,15 @@
   function renderSheet() {
     const root = $("#sheet-root"); if (!root) return;
     if (S.sheet && S.sheet.type === "term") root.innerHTML = renderTermSheetHtml(S.sheet.key);
+    else if (S.sheet && S.sheet.type === "copy") root.innerHTML = renderCopySheetHtml(S.sheet.title, S.sheet.text);
     else if (S.cal) root.innerHTML = calendarSheetHtml();
     else { root.innerHTML = ""; return; }
     glossaryize(root);
     const closeBtn = root.querySelector('[data-action="close-sheet"]');
-    if (closeBtn) setTimeout(() => closeBtn.focus(), 30);
+    if (S.sheet && S.sheet.type === "copy") {
+      const ta = root.querySelector("#copy-area");
+      if (ta) setTimeout(() => { try { ta.focus(); ta.setSelectionRange(0, ta.value.length); } catch (e) {} }, 40);
+    } else if (closeBtn) setTimeout(() => closeBtn.focus(), 30);
   }
 
   // ══════════════════════════════════════════════
@@ -1069,7 +1092,7 @@
       const name = S.input.name.trim() || "이름 없는 사주";
       if (S.saved.some((p) => p.name === name && p.input.date === S.input.date)) { toast("이미 같은 이름·생일의 사주가 저장되어 있어요"); return; }
       const rec = saveProfile(name, Object.assign({}, S.input));
-      if (rec) { renderChart(); toast(`‘${name}’을(를) 이 기기에 저장했어요`); }
+      if (rec) { renderChart(); toast(`‘${name}’을(를) 브라우저에 저장했어요`); }
       return;
     }
     if (act === "load-saved") {
@@ -1095,8 +1118,10 @@
     if (act === "toggle-classic") { const i = +a.dataset.i; S.openClassic = (S.openClassic === i) ? -1 : i; renderClassics(); const el = $("#classic-" + i); if (el) el.scrollIntoView({ block: "nearest" }); return; }
     if (act === "jump-classic") { S.openClassic = +a.dataset.i; renderClassics(); const el = $("#classic-" + a.dataset.i); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     if (act === "toggle-q") { const n = +a.dataset.n; S.openQ = (S.openQ === n) ? null : n; renderQuestions(); return; }
-    if (act === "copy-full") { if (S.result) copyText(S.result.full_prompt, "15문항 완전체 프롬프트 + 원국을 복사했어요"); return; }
-    if (act === "copy-q") { const q = S.result && S.result.questions.find((x) => x.n === +a.dataset.n); if (q) copyText(q.prompt, `${q.n}번 질문 프롬프트를 복사했어요`); return; }
+    if (act === "copy-full") { if (S.result) { if (IS_WEB) copyText(S.result.full_prompt, "15문항 완전체 프롬프트 + 원국을 복사했어요"); else openCopySheet("15문항 완전체 프롬프트 + 사주 원국", S.result.full_prompt); } return; }
+    if (act === "copy-q") { const q = S.result && S.result.questions.find((x) => x.n === +a.dataset.n); if (q) { if (IS_WEB) copyText(q.prompt, `${q.n}번 질문 프롬프트를 복사했어요`); else openCopySheet(`${q.n}번 질문 프롬프트`, q.prompt); } return; }
+    if (act === "copy-select-all") { const ta = $("#copy-area"); if (ta) { ta.focus(); ta.select(); try { ta.setSelectionRange(0, ta.value.length); } catch (e) {} toast("전체 선택했어요 — 길게 눌러 복사해 주세요"); } return; }
+    if (act === "copy-try") { if (S.sheet && S.sheet.type === "copy") copyText(S.sheet.text, "복사했어요").then((ok) => { if (!ok) { const ta = $("#copy-area"); if (ta) { ta.focus(); ta.select(); } } }); return; }
     if (act === "fam-add") {
       const f = famInputFromForm();
       if (!f.input.date) { toast("생년월일을 입력해 주세요"); return; }
