@@ -583,7 +583,7 @@
   function resolveInput(p) {
     const dateStr = String(p.date || "").trim();
     const mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
-    if (!mm) return { error: "생년월일을 정확히 입력해 주세요 (예: 1990-02-12)." };
+    if (!mm) return { error: "생년월일을 정확히 입력해 주세요 (예: 2000-01-01)." };
     const y = +mm[1], mo = +mm[2], d = +mm[3];
     let base;
     try { base = new Date(Date.UTC(y, mo - 1, d)); if (base.getUTCFullYear() !== y || base.getUTCMonth() !== mo - 1 || base.getUTCDate() !== d) throw new Error(); }
