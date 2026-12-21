@@ -432,6 +432,7 @@ button{cursor:pointer}
       <a class="tab" href="/news/"><span class="ti">📰</span>뉴스</a>
       <a class="tab" href="/books/"><span class="ti">📚</span>필독서</a>
       <a class="tab active" href="/outing/" aria-current="page"><span class="ti">🏛️</span>나들이</a>
+      <a class="tab" href="/saju/"><span class="ti">🔮</span>사주</a>
     </nav>
   </div>
   <header class="hero">
@@ -2765,7 +2766,8 @@ init();
     ["a.tab[href*='/map/']", "tab_map"],
     ["a.tab[href*='/special/']", "tab_special"],
     ["a.tab[href*='/news/']", "tab_news"],
-    ["a.tab[href*='/books/']", "tab_books"]
+    ["a.tab[href*='/books/']", "tab_books"],
+    ["a.tab[href*='/saju/']", "tab_saju"]
   ];
   document.addEventListener("click", function (ev) {
     var el = ev.target;
