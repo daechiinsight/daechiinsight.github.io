@@ -413,7 +413,11 @@ button{cursor:pointer}
 .hero .kick{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#F2C14E}
 .foot .credit{display:block;margin-top:4px}
 </style>
-</head>
+<style>/* tabs-one-line-1221 */
+.tabs,.web-tabs,.sitenav{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px!important}
+.tabs::-webkit-scrollbar,.web-tabs::-webkit-scrollbar,.sitenav::-webkit-scrollbar{display:none}
+.tabs .tab,.web-tabs .tab,.sitenav a{flex:0 0 auto!important;white-space:nowrap!important;font-size:11.5px!important;padding:6px 8px!important;gap:3px!important;min-height:36px}
+</style></head>
 <body>
 <div class="wrap">
   <div class="wtop">
@@ -2780,5 +2784,5 @@ init();
   }, true);
 })();
 </script>
-</body>
+<script>/* tabs-one-line-1221 */(function(){var a=document.querySelector('.tabs .tab.active,.web-tabs .tab.active,.sitenav a.here');if(a&&a.parentElement){var c=a.parentElement;c.scrollLeft=Math.max(0,a.offsetLeft-(c.clientWidth-a.offsetWidth)/2);}})();</script></body>
 </html>
