@@ -366,7 +366,10 @@
   .card--news,
   .card--books,
   .card--saju,
-  .card--outing{
+  .card--outing,
+  .card--rally,
+  .card--special,
+  .card--exam100{
     background:linear-gradient(102deg, #FFFFFF 0%, #FFFCF9 52%, #FBF3EF 100%);
     border-color:rgba(143,29,36,.22);
     box-shadow:0 1px 2px rgba(122,22,29,.04), 0 16px 30px -24px rgba(122,22,29,.42);
@@ -377,7 +380,10 @@
   .card--news::before,
   .card--books::before,
   .card--saju::before,
-  .card--outing::before{
+  .card--outing::before,
+  .card--rally::before,
+  .card--special::before,
+  .card--exam100::before{
     content:"";
     position:absolute;
     left:0;
@@ -398,7 +404,13 @@
   .card--saju:hover,
   .card--saju:focus-visible,
   .card--outing:hover,
-  .card--outing:focus-visible{
+  .card--outing:focus-visible,
+  .card--rally:hover,
+  .card--rally:focus-visible,
+  .card--special:hover,
+  .card--special:focus-visible,
+  .card--exam100:hover,
+  .card--exam100:focus-visible{
     border-color:rgba(143,29,36,.40);
     box-shadow:0 2px 4px rgba(122,22,29,.06), 0 20px 34px -22px rgba(122,22,29,.45);
   }
@@ -408,7 +420,10 @@
   .card--news::after,
   .card--books::after,
   .card--saju::after,
-  .card--outing::after{
+  .card--outing::after,
+  .card--rally::after,
+  .card--special::after,
+  .card--exam100::after{
     background:linear-gradient(105deg, rgba(143,29,36,.07), rgba(143,29,36,0) 55%);
   }
 
@@ -417,7 +432,10 @@
   .card--news .tile,
   .card--books .tile,
   .card--saju .tile,
-  .card--outing .tile{
+  .card--outing .tile,
+  .card--rally .tile,
+  .card--special .tile,
+  .card--exam100 .tile{
     background:linear-gradient(158deg,#9A222B 0%,var(--crimson-deep) 100%);
     border-color:rgba(107,17,23,.35);
     color:#FBF4EA;
@@ -436,7 +454,10 @@
   .card--news .card-title,
   .card--books .card-title,
   .card--saju .card-title,
-  .card--outing .card-title{
+  .card--outing .card-title,
+  .card--rally .card-title,
+  .card--special .card-title,
+  .card--exam100 .card-title{
     color:var(--crimson-deep);
   }
 
@@ -445,7 +466,10 @@
   .card--news .card-sub,
   .card--books .card-sub,
   .card--saju .card-sub,
-  .card--outing .card-sub{
+  .card--outing .card-sub,
+  .card--rally .card-sub,
+  .card--special .card-sub,
+  .card--exam100 .card-sub{
     color:#7B6A63;
     white-space:normal;
     overflow:visible;
@@ -1044,6 +1068,33 @@
       </span>
     </a>
 
+
+    <a class="card card--rally" href="https://daechiinsight.github.io/rally/" target="_blank" rel="noopener noreferrer">
+      <span class="tile tile--flag" aria-hidden="true">🇰🇷</span>
+      <span class="card-body">
+        <span class="card-title">국민의힘 집회만</span>
+        <span class="card-sub">전국 집회 일정 · 1시간마다 새로고침</span>
+      </span>
+      <span class="arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7"></path><path d="M9 7h8v8"></path>
+        </svg>
+      </span>
+    </a>
+
+    <a class="card card--special" href="https://daechiinsight.github.io/special/" target="_blank" rel="noopener noreferrer">
+      <span class="tile tile--flag" aria-hidden="true">🇰🇷</span>
+      <span class="card-body">
+        <span class="card-title">겨울방학 특강 모아보기</span>
+        <span class="card-sub">대치·강남서초 특강 · 예비고3부터 예체능까지</span>
+      </span>
+      <span class="arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7"></path><path d="M9 7h8v8"></path>
+        </svg>
+      </span>
+    </a>
+
     <a class="card card--books" href="https://daechiinsight.github.io/books/" target="_blank" rel="noopener noreferrer">
       <span class="tile tile--flag" aria-hidden="true">📚</span>
       <span class="card-body">
@@ -1060,8 +1111,8 @@
     <a class="card card--outing" href="https://daechiinsight.github.io/outing/" target="_blank" rel="noopener noreferrer">
       <span class="tile tile--flag" aria-hidden="true">🎒</span>
       <span class="card-body">
-        <span class="card-title">겨울방학 나들이 302곳</span>
-        <span class="card-sub">예비초1 추천 205곳 · 무료 115곳 · 예약 오픈·임박 92곳</span>
+        <span class="card-title">겨울방학 나들이 711곳</span>
+        <span class="card-sub">예비초1(7세) 추천 301곳 · 무료 464곳 · 예약 오픈·임박 128곳</span>
       </span>
       <span class="arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1075,6 +1126,20 @@
       <span class="card-body">
         <span class="card-title">5대 고전 사주 명리관</span>
         <span class="card-sub">만세력·5대 고전 해설·15문항·가족 궁합 한눈에 보기</span>
+      </span>
+      <span class="arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7"></path><path d="M9 7h8v8"></path>
+        </svg>
+      </span>
+    </a>
+
+
+    <a class="card card--exam100" href="https://daechiinsight.github.io/exam100/" target="_blank" rel="noopener noreferrer">
+      <span class="tile tile--flag" aria-hidden="true">🎓</span>
+      <span class="card-body">
+        <span class="card-title">7세고시 100선 Writing &amp; Interview</span>
+        <span class="card-sub">Writing 100선 · Interview · 모의고사 · 오답 복습함</span>
       </span>
       <span class="arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
