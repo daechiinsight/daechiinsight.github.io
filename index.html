@@ -365,7 +365,8 @@
   .card--map,
   .card--news,
   .card--books,
-  .card--saju{
+  .card--saju,
+  .card--outing{
     background:linear-gradient(102deg, #FFFFFF 0%, #FFFCF9 52%, #FBF3EF 100%);
     border-color:rgba(143,29,36,.22);
     box-shadow:0 1px 2px rgba(122,22,29,.04), 0 16px 30px -24px rgba(122,22,29,.42);
@@ -375,7 +376,8 @@
   .card--map::before,
   .card--news::before,
   .card--books::before,
-  .card--saju::before{
+  .card--saju::before,
+  .card--outing::before{
     content:"";
     position:absolute;
     left:0;
@@ -394,7 +396,9 @@
   .card--books:hover,
   .card--books:focus-visible,
   .card--saju:hover,
-  .card--saju:focus-visible{
+  .card--saju:focus-visible,
+  .card--outing:hover,
+  .card--outing:focus-visible{
     border-color:rgba(143,29,36,.40);
     box-shadow:0 2px 4px rgba(122,22,29,.06), 0 20px 34px -22px rgba(122,22,29,.45);
   }
@@ -403,7 +407,8 @@
   .card--map::after,
   .card--news::after,
   .card--books::after,
-  .card--saju::after{
+  .card--saju::after,
+  .card--outing::after{
     background:linear-gradient(105deg, rgba(143,29,36,.07), rgba(143,29,36,0) 55%);
   }
 
@@ -411,7 +416,8 @@
   .card--map .tile,
   .card--news .tile,
   .card--books .tile,
-  .card--saju .tile{
+  .card--saju .tile,
+  .card--outing .tile{
     background:linear-gradient(158deg,#9A222B 0%,var(--crimson-deep) 100%);
     border-color:rgba(107,17,23,.35);
     color:#FBF4EA;
@@ -429,7 +435,8 @@
   .card--map .card-title,
   .card--news .card-title,
   .card--books .card-title,
-  .card--saju .card-title{
+  .card--saju .card-title,
+  .card--outing .card-title{
     color:var(--crimson-deep);
   }
 
@@ -437,7 +444,8 @@
   .card--map .card-sub,
   .card--news .card-sub,
   .card--books .card-sub,
-  .card--saju .card-sub{
+  .card--saju .card-sub,
+  .card--outing .card-sub{
     color:#7B6A63;
     white-space:normal;
     overflow:visible;
@@ -1041,6 +1049,19 @@
       <span class="card-body">
         <span class="card-title">필독서 허브 633권</span>
         <span class="card-sub">초·중·고·서울대·미국대학·기파랑 · 읽은 책 체크</span>
+      </span>
+      <span class="arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7"></path><path d="M9 7h8v8"></path>
+        </svg>
+      </span>
+    </a>
+
+    <a class="card card--outing" href="https://daechiinsight.github.io/outing/" target="_blank" rel="noopener noreferrer">
+      <span class="tile tile--flag" aria-hidden="true">🎒</span>
+      <span class="card-body">
+        <span class="card-title">겨울방학 나들이 302곳</span>
+        <span class="card-sub">예비초1 추천 205곳 · 무료 115곳 · 예약 오픈·임박 92곳</span>
       </span>
       <span class="arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
